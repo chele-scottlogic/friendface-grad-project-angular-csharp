@@ -3,11 +3,6 @@
     @for (post of posts; track post.id) {
         <li>
             <app-post [post]=post/>
-            <!-- {{ post.id }}
-            {{ post.postedById }}
-            {{ post.date }}
-            {{ post.content }}
-            {{ post.likedBy }} -->
         </li>
     } @empty {
         <li>

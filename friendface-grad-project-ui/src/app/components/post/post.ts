@@ -8,5 +8,5 @@ import { PostModel } from '../../types/post-model';
   templateUrl: './post.html',
 })
 export class Post {
-  post = input<PostModel>();
+  post = input.required<PostModel>();
 }

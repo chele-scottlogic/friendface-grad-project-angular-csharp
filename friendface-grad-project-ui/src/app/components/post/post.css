@@ -1,0 +1,29 @@
+.post-container {
+    display: grid;
+    grid-template-rows: auto;
+    gap: 12px;
+    width: 400px;
+    background-color: rgb(250, 255, 248);
+    margin: 1em auto;
+    padding: 1.5em;
+    corner-shape: squircle;
+    border-radius: 3em;
+    box-shadow: rgba(0, 0, 0, 0.17) 0px -23px 25px 0px inset, rgba(0, 0, 0, 0.15) 0px -36px 30px 0px inset, rgba(0, 0, 0, 0.1) 0px -79px 40px 0px inset, rgba(0, 0, 0, 0.06) 0px 2px 1px, rgba(0, 0, 0, 0.09) 0px 4px 2px, rgba(0, 0, 0, 0.09) 0px 8px 4px, rgba(0, 0, 0, 0.09) 0px 16px 8px, rgba(0, 0, 0, 0.09) 0px 32px 16px;
+}
+
+.post-info {
+    display: grid;
+    grid-template-columns: min-content auto;
+}
+
+.post-info h1 {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 14ch;
+}
+
+.post-info p {
+    text-align: right;
+    color: rgb(94, 121, 96);
+}

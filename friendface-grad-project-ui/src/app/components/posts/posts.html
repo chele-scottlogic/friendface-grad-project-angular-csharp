@@ -2,11 +2,12 @@
     <ul>
     @for (post of posts; track post.id) {
         <li>
-            {{ post.id }}
+            <app-post [post]=post/>
+            <!-- {{ post.id }}
             {{ post.postedById }}
             {{ post.date }}
             {{ post.content }}
-            {{ post.likedBy }}
+            {{ post.likedBy }} -->
         </li>
     } @empty {
         <li>

@@ -1,0 +1,17 @@
+<div>
+    <ul>
+    @for (post of posts; track post.id) {
+        <li>
+            {{ post.id }}
+            {{ post.postedById }}
+            {{ post.date }}
+            {{ post.content }}
+            {{ post.likedBy }}
+        </li>
+    } @empty {
+        <li>
+            No posts to display!
+        </li>
+    }
+    </ul>
+</div>

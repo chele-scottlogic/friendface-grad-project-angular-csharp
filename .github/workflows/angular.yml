@@ -2,7 +2,7 @@ name: Angular CI
 
 on:
   pull_request:
-    branches: [ "*" ]
+    branches: [ "main" ]
     paths:
       - "friendface-grad-project-ui/**"
       - ".github/workflows/angular.yml"

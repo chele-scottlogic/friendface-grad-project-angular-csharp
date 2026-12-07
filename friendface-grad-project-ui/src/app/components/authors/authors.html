@@ -1,0 +1,18 @@
+<div>
+    <ul>
+    @for (author of authors; track author.id) {
+        <li>
+            <app-author [author]=author/>
+            <!-- {{ post.id }}
+            {{ post.postedById }}
+            {{ post.date }}
+            {{ post.content }}
+            {{ post.likedBy }} -->
+        </li>
+    } @empty {
+        <li>
+            No posts to display!
+        </li>
+    }
+    </ul>
+</div>

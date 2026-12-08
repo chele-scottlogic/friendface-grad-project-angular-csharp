@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 import { Posts } from './components/posts/posts';
 import { Authors } from './components/authors/authors';
 import { Welcome } from './components/welcome/welcome';
-import { Author } from './components/author/author';
+import { AuthorProfile } from './components/author-profile/author-profile';
 
 export const routes: Routes = [
     {
@@ -19,6 +19,6 @@ export const routes: Routes = [
     },
     {
         path: 'authors/:id',
-        component: Author,
+        component: AuthorProfile,
     }
 ];

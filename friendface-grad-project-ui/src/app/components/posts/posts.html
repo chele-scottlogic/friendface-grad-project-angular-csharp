@@ -1,0 +1,13 @@
+<div>
+    <ul>
+    @for (post of posts; track post.id) {
+        <li>
+            <app-post [post]=post/>
+        </li>
+    } @empty {
+        <li>
+            No posts to display!
+        </li>
+    }
+    </ul>
+</div>

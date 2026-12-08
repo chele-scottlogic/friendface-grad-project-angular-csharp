@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { Author } from '../author/author';
 import { UserModel } from '../../types/user-model';
 import { AuthorService } from '../../services/author.service';
@@ -9,7 +9,7 @@ import { AuthorService } from '../../services/author.service';
   styleUrl: './authors.css',
   templateUrl: './authors.html',
 })
-export class Authors {
+export class Authors implements OnInit {
   authors: UserModel[] | undefined;
 
   private authorService = inject(AuthorService);

@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { PostModel } from '../../types/post-model';
 import { Post } from '../post/post';
+import { PostService } from '../../services/post.service';
 
 @Component({
   imports: [Post],
@@ -8,28 +9,16 @@ import { Post } from '../post/post';
   styleUrl: './posts.css',
   templateUrl: './posts.html',
 })
-export class Posts {
-  posts: PostModel[] = [
-    {
-      id: '29f48523-d43f-4618-91fe-d7f034ab3257',
-      postedById: 'd718b002-d127-47bf-bb46-58145062e6e9', // Kevin
-      date: "07/12/2026 11:22",
-      content: "Bello!",
-      likedBy: []
-    },
-    {
-      id: 'e0ee996b-043b-4740-9327-eb51181b9467',
-      postedById: 'facb78cf-39b1-450e-98d9-348fc70e0365', // Bob
-      date: "07/12/2026 11:22",
-      content: "Minion.",
-      likedBy: []
-    },
-    {
-      id: '7e1370ef-7789-44d4-a628-018dc858eadf',
-      postedById: 'f7a7d43a-ff5a-43a7-b18f-1f648fc9aa09', // Stuart
-      date: "07/12/2026 11:22",
-      content: "Banana!",
-      likedBy: []
-    },
-  ]
+export class Posts implements OnInit {
+  posts: PostModel[] | undefined;
+
+  private postService = inject(PostService);
+
+  ngOnInit(): void {
+    this.getData();
+  }  
+
+  getData(){
+    this.posts = this.postService.getData();
+  }
 }

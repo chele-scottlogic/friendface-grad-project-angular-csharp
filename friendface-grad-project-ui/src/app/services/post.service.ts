@@ -27,7 +27,7 @@ export class PostService {
     },
   ]
 
-  addData(item: PostModel): void {
+  addPost(item: PostModel): void {
     this.data.push(item);
   }
 
@@ -37,7 +37,7 @@ export class PostService {
     else return undefined;
   }
 
-  getData(): PostModel[] {
+  getAllPosts(): PostModel[] {
     return [...this.data];
   }
 }

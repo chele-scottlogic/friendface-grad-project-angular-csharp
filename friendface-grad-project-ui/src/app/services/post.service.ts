@@ -31,6 +31,15 @@ export class PostService {
     this.data.push(item);
   }
 
+  deletePost(id: string): void {
+    var post = this.data.find((post) => post.id == id);
+    if(post == null) return;
+    var index = this.data.indexOf(post, 0);
+    if (index > -1) {
+      this.data.splice(index, 1);
+    }
+  }
+
   getPostById(id: string | null): PostModel | undefined {
     if(id != null) return this.data.find((post) => post.id == id);
 

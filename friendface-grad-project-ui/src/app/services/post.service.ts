@@ -53,6 +53,10 @@ export class PostService {
     else return undefined;
   }
 
+  getPostsByAuthor(authorId: string): PostModel[] {
+    return this.data.filter((post) => post.postedById == authorId);
+  }
+
   getAllPosts(): PostModel[] {
     return [...this.data];
   }

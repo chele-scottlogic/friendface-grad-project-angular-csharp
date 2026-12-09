@@ -3,6 +3,9 @@ import { provideRouter } from '@angular/router';
 import { App } from './app';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from './app.routes';
+import { Welcome } from './components/welcome/welcome';
+import { Posts } from './components/posts/posts';
+import { Authors } from './components/authors/authors';
 
 describe('App', () => {
   beforeEach(async () => {
@@ -33,15 +36,15 @@ describe('App Router Outlet', () => {
     harness = await RouterTestingHarness.create();
   });
   it('should display welcome component for default route', async () => {
-    await harness.navigateByUrl('');
-    expect(harness.routeNativeElement?.textContent).toContain('Welcome to FriendFace!');
+    const welcome = await harness.navigateByUrl('', Welcome);
+    expect(welcome).toBeInstanceOf(Welcome);
   });
   it('should display posts component for posts route', async () => {
-    await harness.navigateByUrl('/posts');
-    expect(harness.routeNativeElement?.textContent).toContain('Posts');
+    const posts = await harness.navigateByUrl('/posts', Posts);
+    expect(posts).toBeInstanceOf(Posts);
   });
-    it('should display authors component for authors route', async () => {
-    await harness.navigateByUrl('/authors');
-    expect(harness.routeNativeElement?.textContent).toContain('Authors');
+  it('should display authors component for authors route', async () => {
+    const authors = await harness.navigateByUrl('/authors', Authors);
+    expect(authors).toBeInstanceOf(Authors);
   });
 });

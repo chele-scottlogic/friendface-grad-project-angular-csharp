@@ -2,9 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { App } from './app';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { Authors } from './components/authors/authors';
-import { Posts } from './components/posts/posts';
-import { Welcome } from './components/welcome/welcome';
+import { routes } from './app.routes';
 
 describe('App', () => {
   beforeEach(async () => {
@@ -29,12 +27,7 @@ describe('App Router Outlet', () => {
     TestBed.configureTestingModule({
       imports: [App],
       providers: [
-        provideRouter([
-          {path: 'posts', component: Posts},
-          {path: 'authors', component: Authors},
-          {path: '', component: Welcome},
-
-        ]),
+        provideRouter(routes),
       ],
     });
     harness = await RouterTestingHarness.create();

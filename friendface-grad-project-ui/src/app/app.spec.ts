@@ -6,6 +6,7 @@ import { routes } from './app.routes';
 import { Welcome } from './components/welcome/welcome';
 import { Posts } from './components/posts/posts';
 import { Authors } from './components/authors/authors';
+import { AuthorProfile } from './components/author-profile/author-profile';
 
 describe('App', () => {
   beforeEach(async () => {
@@ -46,5 +47,9 @@ describe('App Router Outlet', () => {
   it('should display authors component for authors route', async () => {
     const authors = await harness.navigateByUrl('/authors', Authors);
     expect(authors).toBeInstanceOf(Authors);
+  });
+  it('should display authorprofile component for authors route with parameter', async () => {
+    const authorProfile = await harness.navigateByUrl('/authors/d718b002-d127-47bf-bb46-58145062e6e9', AuthorProfile);
+    expect(authorProfile).toBeInstanceOf(AuthorProfile);
   });
 });

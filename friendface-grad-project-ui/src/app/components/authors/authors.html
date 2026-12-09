@@ -1,0 +1,13 @@
+<div>
+    <ul>
+    @for (author of authors; track author.id) {
+        <li>
+            <app-author [author]=author/>
+        </li>
+    } @empty {
+        <li>
+            No users to display!
+        </li>
+    }
+    </ul>
+</div>

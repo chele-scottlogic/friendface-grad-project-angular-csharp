@@ -15,7 +15,7 @@ export class Posts implements OnInit {
   private postService = inject(PostService);
 
   ngOnInit(): void {
-    this.getData()
+    this.getData();
   }  
 
   getData(){

@@ -22,7 +22,6 @@ export class AuthorProfile implements OnInit {
   getData(){
     const authorId = this.activatedRoute.snapshot.paramMap.get('id');
     this.author = this.authorService.getUserById(authorId);
-    console.log(this.author);
   }
 
 }

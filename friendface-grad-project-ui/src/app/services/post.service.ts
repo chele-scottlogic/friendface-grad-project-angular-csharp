@@ -40,6 +40,13 @@ export class PostService {
     }
   }
 
+  updatePost(id: string, content: string): void {
+    var post = this.data.find((post) => post.id == id);
+    if(post == null) return;
+
+    post.content = content;
+  }
+
   getPostById(id: string | null): PostModel | undefined {
     if(id != null) return this.data.find((post) => post.id == id);
 

@@ -31,7 +31,7 @@ export class PostService {
     this.data.push(item);
   }
 
-  getUserById(id: string | null): PostModel | undefined {
+  getPostById(id: string | null): PostModel | undefined {
     if(id != null) return this.data.find((post) => post.id == id);
 
     else return undefined;

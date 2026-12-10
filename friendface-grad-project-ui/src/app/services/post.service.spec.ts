@@ -74,7 +74,7 @@ describe('PostService', () => {
 
       let expectedPosts = [postA, postB, postC];
       
-      service['data'].push(postA, postB, postC);
+      service['data'] = [postA, postB, postC];
       
       expect(service.getAllPosts()).toContain(expectedPosts);
   });

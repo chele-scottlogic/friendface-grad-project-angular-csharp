@@ -76,7 +76,7 @@ describe('PostService', () => {
       
       service['data'] = [postA, postB, postC];
       
-      expect(service.getAllPosts()).toContain(expectedPosts);
+      expect(service.getAllPosts()).toEqual(expectedPosts);
   });
 
   function mockPost(): PostModel {

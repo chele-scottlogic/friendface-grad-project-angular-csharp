@@ -22,13 +22,22 @@ describe('PostService', () => {
       expect(service.getAllPosts()).toContain(post);
   });
 
-    it('should delete a post object', () => {
+  it('should delete a post object', () => {
       let post = mockPost();
       service['data'].push(post);
 
       service.deletePost(post.id);
 
       expect(service.getAllPosts().includes(post)).toBeFalsy();
+  });
+
+  it('should update a post objects content', () => {
+      let post = mockPost();
+      service['data'].push(post);
+
+      service.updatePost(post.id, "Testing!");
+
+      expect(service.getPostById(post.id)?.content).toEqual("Testing!");
   });
 
   function mockPost(): PostModel {

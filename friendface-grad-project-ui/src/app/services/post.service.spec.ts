@@ -22,6 +22,14 @@ describe('PostService', () => {
       expect(service.getAllPosts()).toContain(post);
   });
 
+    it('should delete a post object', () => {
+      let post = mockPost();
+      service['data'].push(post);
+
+      service.deletePost(post.id);
+
+      expect(service.getAllPosts().includes(post)).toBeFalsy();
+  });
 
   function mockPost(): PostModel {
         return <PostModel>{ id: crypto.randomUUID(), postedById: crypto.randomUUID(), date: "", content: "", likedBy: [] };

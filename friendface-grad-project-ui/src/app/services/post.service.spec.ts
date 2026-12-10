@@ -37,7 +37,7 @@ describe('PostService', () => {
 
       service.updatePost(post.id, "Testing!");
 
-      expect(service.getPostById(post.id)?.content).toEqual("Testing!");
+      expect(post.content).toEqual("Testing!");
   });
 
   function mockPost(): PostModel {

@@ -32,16 +32,16 @@ export class PostService {
   }
 
   deletePost(id: string): void {
-    var post = this.data.find((post) => post.id == id);
+    const post = this.data.find((post) => post.id == id);
     if(post == null) return;
-    var index = this.data.indexOf(post, 0);
+    const index = this.data.indexOf(post, 0);
     if (index > -1) {
       this.data.splice(index, 1);
     }
   }
 
   updatePost(id: string, content: string): void {
-    var post = this.data.find((post) => post.id == id);
+    const post = this.data.find((post) => post.id == id);
     if(post == null) return;
 
     post.content = content;

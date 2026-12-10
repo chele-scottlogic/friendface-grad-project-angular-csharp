@@ -16,7 +16,7 @@ describe('PostService', () => {
   });
 
   it('should add a post object', () => {
-      let post = mockPost();
+      const post = mockPost();
 
       service.addPost(post);
 
@@ -24,7 +24,7 @@ describe('PostService', () => {
   });
 
   it('should delete a post object', () => {
-      let post = mockPost();
+      const post = mockPost();
       service['data'].push(post);
 
       service.deletePost(post.id);
@@ -33,8 +33,8 @@ describe('PostService', () => {
   });
 
   it('should update a post objects content', () => {
-      let post = mockPost();
-      let content = "Testing!";
+      const post = mockPost();
+      const content = "Testing!";
       service['data'].push(post);
 
       service.updatePost(post.id, content);
@@ -43,7 +43,7 @@ describe('PostService', () => {
   });
 
   it('should return a single post object by id', () => {
-      let post = mockPost();
+      const post = mockPost();
       service['data'].push(post);
 
       expect(service.getPostById(post.id)).toEqual(post);
@@ -55,24 +55,24 @@ describe('PostService', () => {
   });
 
   it('should return multiple posts by author', () => {
-      let user = mockUser();
-      let postA = mockUserPost(user.id);
-      let postB = mockUserPost(user.id);
-      let postC = mockUserPost(crypto.randomUUID());
+      const user = mockUser();
+      const postA = mockUserPost(user.id);
+      const postB = mockUserPost(user.id);
+      const postC = mockUserPost(crypto.randomUUID());
 
       service['data'].push(postA, postB, postC);
 
-      let expectedPosts = [postA, postB];
+      const expectedPosts = [postA, postB];
 
       expect(service.getPostsByAuthor(user.id)).toEqual(expectedPosts);
   });
 
     it('should return all posts', () => {
-      let postA = mockPost();
-      let postB = mockPost();
-      let postC = mockPost();
+      const postA = mockPost();
+      const postB = mockPost();
+      const postC = mockPost();
 
-      let expectedPosts = [postA, postB, postC];
+      const expectedPosts = [postA, postB, postC];
       
       service['data'] = [postA, postB, postC];
       
@@ -80,14 +80,14 @@ describe('PostService', () => {
   });
 
   function mockPost(): PostModel {
-        return <PostModel>{ id: crypto.randomUUID(), postedById: crypto.randomUUID(), date: "", content: "", likedBy: [] };
+        return { id: crypto.randomUUID(), postedById: crypto.randomUUID(), date: "", content: "", likedBy: [] } as PostModel;
     }
 
   function mockUserPost(postedById: string): PostModel {
-        return <PostModel>{ id: crypto.randomUUID(), postedById: postedById, date: "", content: "", likedBy: [] };
+        return { id: crypto.randomUUID(), postedById: postedById, date: "", content: "", likedBy: [] } as PostModel;
     }
 
   function mockUser(): UserModel {
-        return <UserModel>{ id: crypto.randomUUID(), name: "", avatar: "" };
+        return { id: crypto.randomUUID(), name: "", avatar: "" } as UserModel;
     }
 });

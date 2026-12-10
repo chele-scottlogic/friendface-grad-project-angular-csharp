@@ -33,11 +33,24 @@ describe('PostService', () => {
 
   it('should update a post objects content', () => {
       let post = mockPost();
+      let content = "Testing!";
       service['data'].push(post);
 
-      service.updatePost(post.id, "Testing!");
+      service.updatePost(post.id, content);
 
-      expect(post.content).toEqual("Testing!");
+      expect(post.content).toEqual(content);
+  });
+
+  it('should return a single post object by id', () => {
+      let post = mockPost();
+      service['data'].push(post);
+
+      expect(service.getPostById(post.id)).toEqual(post);
+  });
+
+    it('should return undefined if post is not found by id', () => {
+
+      expect(service.getPostById(crypto.randomUUID())).toEqual(undefined);
   });
 
   function mockPost(): PostModel {

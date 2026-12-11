@@ -19,6 +19,6 @@ export class Posts implements OnInit {
   }  
 
   getData(){
-    this.posts = this.postService.getData();
+    this.posts = this.postService.getAllPosts();
   }
 }

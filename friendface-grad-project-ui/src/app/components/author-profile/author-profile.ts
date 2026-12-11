@@ -2,9 +2,10 @@ import {Component, inject, OnInit } from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
 import { AuthorService } from '../../services/author-service';
 import { UserModel } from '../../types/user-model';
+import { Posts } from '../posts/posts';
 
 @Component({
-  imports: [],
+  imports: [Posts],
   selector: 'app-author-profile',
   styleUrl: './author-profile.css',
   templateUrl: './author-profile.html',

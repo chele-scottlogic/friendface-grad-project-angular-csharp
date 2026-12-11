@@ -26,27 +26,21 @@ describe('AuthorProfile', () => {
 
     const user = mockUser("James"); 
 
-    const mockService = {
+    const mockAuthorService = {
       getUserById: jest.fn().mockReturnValue(user),
     };
 
     TestBed.configureTestingModule({
       imports: [AuthorProfile],
       providers: [provideRouter([{path: 'authors/:id', component: AuthorProfile}]),
-        { provide: AuthorService, useValue: mockService }
+        { provide: AuthorService, useValue: mockAuthorService }
       ],
     });
-
-    fixture = TestBed.createComponent(AuthorProfile);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
-
     
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/authors/' + user.id);
 
     expect(harness.routeNativeElement?.textContent).toContain('James');
-
   });
 
   function mockUser(name: string): UserModel {

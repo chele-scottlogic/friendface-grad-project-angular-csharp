@@ -31,20 +31,21 @@ export class PostService {
     this.data.push(item);
   }
 
-  deletePost(id: string): void {
-    const post = this.data.find((post) => post.id == id);
-    if(post == null) return;
-    const index = this.data.indexOf(post, 0);
+  deletePost(id: string): boolean {
+    const index = this.data.findIndex((post) => post.id == id);
     if (index > -1) {
       this.data.splice(index, 1);
+      return true;
     }
+    return false;
   }
 
-  updatePost(id: string, content: string): void {
+  updatePost(id: string, content: string): boolean {
     const post = this.data.find((post) => post.id == id);
-    if(post == null) return;
+    if(post == null) return false;
 
     post.content = content;
+    return true;
   }
 
   getPostById(id: string | null): PostModel | undefined {

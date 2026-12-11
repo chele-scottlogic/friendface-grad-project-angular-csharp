@@ -1,7 +1,9 @@
 <header>
     <h1>FriendFace</h1>
     <nav>
-        <a routerLink="">
+        <a routerLink=""
+        [routerLinkActiveOptions]="{ exact: true }"
+        routerLinkActive="active-link">
             <img src="./home.svg" alt="">
         </a>
         <a routerLink="/posts"

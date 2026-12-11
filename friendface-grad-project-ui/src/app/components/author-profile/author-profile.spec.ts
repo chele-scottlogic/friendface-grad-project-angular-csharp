@@ -41,6 +41,7 @@ describe('AuthorProfile', () => {
     await harness.navigateByUrl('/authors/' + user.id);
 
     expect(harness.routeNativeElement?.textContent).toContain('James');
+    expect(mockAuthorService.getUserById).toHaveBeenCalledWith(user.id);
   });
 
   function mockUser(name: string): UserModel {

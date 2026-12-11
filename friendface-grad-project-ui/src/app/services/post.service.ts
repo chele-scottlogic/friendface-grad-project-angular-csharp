@@ -1,5 +1,6 @@
 import { Service } from '@angular/core';
 import { PostModel } from '../types/post-model';
+import { UUID } from './uuid.type';
 
 @Service()
 export class PostService {
@@ -31,7 +32,7 @@ export class PostService {
     this.data.push(item);
   }
 
-  deletePost(id: string): boolean {
+  deletePost(id: UUID): boolean {
     const index = this.data.findIndex((post) => post.id == id);
     if (index > -1) {
       this.data.splice(index, 1);
@@ -40,7 +41,7 @@ export class PostService {
     return false;
   }
 
-  updatePost(id: string, content: string): boolean {
+  updatePost(id: UUID, content: string): boolean {
     const post = this.data.find((post) => post.id == id);
     if(post == null) return false;
 
@@ -48,13 +49,13 @@ export class PostService {
     return true;
   }
 
-  getPostById(id: string | null): PostModel | undefined {
+  getPostById(id: UUID | null): PostModel | undefined {
     if(id != null) return this.data.find((post) => post.id == id);
 
     else return undefined;
   }
 
-  getPostsByAuthor(authorId: string): PostModel[] {
+  getPostsByAuthor(authorId: UUID): PostModel[] {
     return this.data.filter((post) => post.postedById == authorId);
   }
 

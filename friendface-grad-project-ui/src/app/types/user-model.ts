@@ -1,5 +1,7 @@
+import { UUID } from "../services/uuid.type";
+
 export interface UserModel {
-    id: `${string}-${string}-${string}-${string}-${string}`;
+    id: UUID;
     name: string;
     avatar: string;
 }

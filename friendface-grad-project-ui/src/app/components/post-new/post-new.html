@@ -1,1 +1,11 @@
-<p>post-new works!</p>
+<form>
+    <h1>Create Post</h1>
+    <hr />
+    <label for="author">Name: </label>
+    <input id="author" type="text" [formControl]="author" required/>
+    <label for="content">Content:</label>
+    <textarea name="content" placeholder="What's going on?" [formControl]="content" required></textarea>
+    <button type="submit" name="button" value="submit">
+        <span>Add Post</span>
+    </button>
+</form>

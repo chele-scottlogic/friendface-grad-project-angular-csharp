@@ -1,6 +1,6 @@
 import {Component, inject, OnInit } from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
-import { AuthorService } from '../../services/author-service';
+import { AuthorService } from '../../services/author.service';
 import { UserModel } from '../../types/user-model';
 import { Posts } from '../posts/posts';
 

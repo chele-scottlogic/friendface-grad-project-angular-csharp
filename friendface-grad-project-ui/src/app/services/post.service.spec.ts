@@ -32,6 +32,15 @@ describe('PostService', () => {
       expect(service['data'].includes(post)).toBeFalsy();
   });
 
+  it('should not delete any post objects if the post does not exist', () => {
+
+    const data = service['data'];
+    
+    expect(service.deletePost(crypto.randomUUID())).toBeFalsy();
+    expect(service['data']).toEqual(data);
+
+  });
+
   it('should update a post objects content', () => {
       const post = mockPost();
       const content = "Testing!";
@@ -40,6 +49,16 @@ describe('PostService', () => {
       service.updatePost(post.id, content);
 
       expect(post.content).toEqual(content);
+  });
+
+    it('should not update a post objects content if the post does not exist', () => {
+
+      const content = "Changed!";
+      const data = service['data'];
+        
+      expect(service.updatePost(crypto.randomUUID(), content)).toBeFalsy();
+      expect(service['data']).toEqual(data);
+
   });
 
   it('should return a single post object by id', () => {
@@ -67,7 +86,7 @@ describe('PostService', () => {
       expect(service.getPostsByAuthor(user.id)).toEqual(expectedPosts);
   });
 
-    it('should return all posts', () => {
+  it('should return all posts', () => {
       const postA = mockPost();
       const postB = mockPost();
       const postC = mockPost();

@@ -10,7 +10,7 @@
 
 .author-info {
     display: grid;
-    grid-template-columns: min-content auto;
+    grid-template-columns: min-content auto auto;
     align-items: center;
     gap: 1em;
 }
@@ -23,7 +23,7 @@
   height: min-content;
 }
 
-.author-info p {
+.author-info p, .author-info a {
     text-align: right;
     color: rgb(94, 121, 96);
 }

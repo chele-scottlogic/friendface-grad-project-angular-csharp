@@ -2,6 +2,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { AuthorProfile } from './author-profile';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
+import { AuthorService } from '../../services/author.service';
+import { UserModel } from '../../types/user-model';
 
 describe('AuthorProfile', () => {
   let component: AuthorProfile;
@@ -30,10 +32,20 @@ describe('AuthorProfile', () => {
     component = fixture.componentInstance;
     await fixture.whenStable();
 
-    const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl('/authors/d718b002-d127-47bf-bb46-58145062e6e9');
+    const service = TestBed.inject(AuthorService);
 
-    expect(harness.routeNativeElement?.textContent).toContain('Kevin');
+    const user = mockUser("James"); 
+    
+    service['data'] = [user];
+
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/authors/' + user.id);
+
+    expect(harness.routeNativeElement?.textContent).toContain('James');
 
   });
+
+  function mockUser(name: string): UserModel {
+        return { id: crypto.randomUUID(), name: name, avatar: "" } as UserModel;
+    }
 });

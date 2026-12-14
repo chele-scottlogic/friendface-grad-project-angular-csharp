@@ -27,3 +27,37 @@
     text-align: right;
     color: rgb(94, 121, 96);
 }
+
+.post-actions {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        height: 20px;
+}
+
+.post-actions .action {
+    transform: scale(1);
+    transition: 0.1s ease-in-out;
+}
+
+.delete-post {
+    background: none;
+    border: none;
+    padding: 2px;
+}
+
+.delete-post img {
+    height: 100%;
+}
+
+.delete-post:hover {
+    transition: ease-in-out 0.1s;
+    background-color: rgb(198, 255, 198);
+    border-radius: 5px;
+    padding: 2px;
+}
+
+.action:hover {
+    transform: scale(1.1);
+    cursor: pointer;
+}

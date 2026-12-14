@@ -35,5 +35,8 @@ export class PostNew {
 
       this.authorService.addData({id: newUserId, name: authorValue, avatar: "#ffeb32"});
       this.postService.addPost({id: crypto.randomUUID(), postedById: newUserId, date: new Date().toLocaleDateString(), content: contentValue, likedBy: []});
+
+      this.author.setValue("");
+      this.content.setValue("");
   }
 }

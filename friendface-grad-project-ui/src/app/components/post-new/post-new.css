@@ -26,3 +26,30 @@ form button {
 form button:hover {
     cursor: pointer;
 }
+
+.alert {
+    background-color: rgba(255, 113, 113, 0.5);
+    border: solid rgba(255, 0, 0, 0.5) 1px;
+    border-radius: 1em;
+    padding: 1em;
+    animation: errorFadeIn 0.25s ease-in-out forwards;
+    overflow-y: hidden;
+}
+
+.alert p {
+    font-weight: bold;
+}
+
+.alert ul li {
+    margin-left: 1em;
+}
+
+@keyframes errorFadeIn {
+    0% {
+        transform: scaleY(0);
+    }
+
+    50% {
+        transform: scaleY(1);
+    }
+}

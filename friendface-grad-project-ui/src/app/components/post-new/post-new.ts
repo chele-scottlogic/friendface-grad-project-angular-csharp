@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { PostService } from '../../services/post.service';
+import { AuthorService } from '../../services/author.service';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -11,6 +13,9 @@ export class PostNew {
   author = new FormControl('');
   content = new FormControl('');
   
+  private postService = inject(PostService);
+  private authorService = inject(AuthorService);
+
   submitPost(): void {
     const authorValue = this.author.value;
     const contentValue = this.content.value;
@@ -26,6 +31,9 @@ export class PostNew {
         return;
       }
 
-      console.log("Name: " + authorValue + ", Content: " + contentValue);
+      const newUserId = crypto.randomUUID();
+
+      this.authorService.addData({id: newUserId, name: authorValue, avatar: "#ffeb32"});
+      this.postService.addPost({id: crypto.randomUUID(), postedById: newUserId, date: new Date().toLocaleDateString(), content: contentValue, likedBy: []});
   }
 }

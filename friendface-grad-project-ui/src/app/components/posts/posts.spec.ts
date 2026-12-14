@@ -26,7 +26,7 @@ describe('Posts', () => {
 
   it('should only display posts made by a specified author', async () => {
     const user = mockUser("James");
-    const post = mockUserPost("Hello!");
+    const post = mockPost("Hello!");
 
     const mockAuthorService = {
       getUserById: jest.fn().mockReturnValue(user),
@@ -51,11 +51,33 @@ describe('Posts', () => {
     expect(mockPostService.getPostsByAuthor).toHaveBeenCalledWith(user.id);
   });
 
+  it('should display posts made by all authors', async () => {
+    const posts = [mockPost("What's up!"), mockPost("Hello!"), mockPost("Hi!")];
+
+    const mockPostService = {
+      getAllPosts: jest.fn().mockReturnValue(posts),
+    };
+
+    TestBed.configureTestingModule({
+      imports: [Posts],
+      providers: [provideRouter([{path: 'posts', component: Posts}]),
+        { provide: PostService, useValue: mockPostService }
+      ],
+    });
+    
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/posts');
+
+    const text = harness.routeNativeElement?.textContent ?? '';
+    posts.forEach(post => expect(text).toContain(post.content));
+    expect(mockPostService.getAllPosts).toHaveBeenCalledTimes(1);
+  });
+
   function mockUser(name: string): UserModel {
           return { id: crypto.randomUUID(), name: name, avatar: "" } as UserModel;
     }
 
-  function mockUserPost(postedById: string): PostModel {
-          return { id: crypto.randomUUID(), postedById: postedById, date: "", content: "", likedBy: [] } as PostModel;
+  function mockPost(content: string): PostModel {
+          return { id: crypto.randomUUID(), postedById: crypto.randomUUID(), date: "", content: content, likedBy: [] } as PostModel;
       }
 });

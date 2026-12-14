@@ -1,5 +1,4 @@
-import { Component, inject, OnInit, input } from '@angular/core';
-import { PostModel } from '../../types/post-model';
+import { Component, computed, inject, input } from '@angular/core';
 import { Post } from '../post/post';
 import { PostService } from '../../services/post.service';
 import { UUID } from '../../services/uuid.type';
@@ -15,5 +14,9 @@ export class Posts {
   authorId = input<UUID>();
 
   private postService = inject(PostService);
-  readonly posts = this.postService.posts;
+
+  readonly posts = computed(() => {
+    const authorId = this.authorId();
+    return authorId ? this.postService.getPostsByAuthor(authorId) : this.postService.getAllPosts();
+  });
 }

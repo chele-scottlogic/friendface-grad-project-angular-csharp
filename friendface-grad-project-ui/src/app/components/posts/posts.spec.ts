@@ -24,7 +24,7 @@ describe('Posts', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should only display posts made by an author if specified', async () => {
+  it('should only display posts made by a specified author', async () => {
     const user = mockUser("James");
     const post = mockUserPost("Hello!");
 

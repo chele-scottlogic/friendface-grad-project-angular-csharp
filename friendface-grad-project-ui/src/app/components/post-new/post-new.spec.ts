@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { PostNew } from './post-new';
-import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { PostService } from '../../services/post.service';
 import { AuthorService } from '../../services/author.service';
 

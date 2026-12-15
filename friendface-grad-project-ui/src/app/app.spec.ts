@@ -4,9 +4,9 @@ import { App } from './app';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from './app.routes';
 import { Welcome } from './components/welcome/welcome';
-import { Posts } from './components/posts/posts';
 import { Authors } from './components/authors/authors';
 import { AuthorProfile } from './components/author-profile/author-profile';
+import { PostFeed } from './components/post-feed/post-feed';
 
 describe('App', () => {
   beforeEach(async () => {
@@ -41,8 +41,8 @@ describe('App Router Outlet', () => {
     expect(welcome).toBeInstanceOf(Welcome);
   });
   it('should display posts component for posts route', async () => {
-    const posts = await harness.navigateByUrl('/posts', Posts);
-    expect(posts).toBeInstanceOf(Posts);
+    const posts = await harness.navigateByUrl('/posts', PostFeed);
+    expect(posts).toBeInstanceOf(PostFeed);
   });
   it('should display authors component for authors route', async () => {
     const authors = await harness.navigateByUrl('/authors', Authors);

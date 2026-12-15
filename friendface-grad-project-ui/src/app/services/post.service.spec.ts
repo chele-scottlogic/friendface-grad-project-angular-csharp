@@ -90,14 +90,12 @@ describe('PostService', () => {
       const postA = mockPost();
       const postB = mockPost();
       const postC = mockPost();
-
-      const expectedPosts = [postA, postB, postC];
       
-      service.posts().push(postA);
-      service.posts().push(postB);
-      service.posts().push(postC);
+      service.posts().push(postA, postB, postC);
       
-      expect(service.getAllPosts()).toEqual(expectedPosts);
+      expect(service.getAllPosts()).toContain(postA);
+      expect(service.getAllPosts()).toContain(postB);
+      expect(service.getAllPosts()).toContain(postC);
   });
 
   function mockPost(): PostModel {

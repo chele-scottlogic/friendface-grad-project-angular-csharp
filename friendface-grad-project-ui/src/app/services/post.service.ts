@@ -44,6 +44,7 @@ export class PostService {
     const post = this._posts().find(post => post.id === id);
     if (post == null) return false;
     post.content = content;
+    this._posts.update(posts => [...posts]);
     return true;
   }
 

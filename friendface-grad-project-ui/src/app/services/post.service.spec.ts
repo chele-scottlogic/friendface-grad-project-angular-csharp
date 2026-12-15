@@ -20,31 +20,31 @@ describe('PostService', () => {
 
       service.addPost(post);
 
-      expect(service['data']).toContain(post);
+      expect(service.posts()).toContain(post);
   });
 
   it('should delete a post object', () => {
       const post = mockPost();
-      service['data'].push(post);
+      service.posts().push(post);
 
       service.deletePost(post.id);
 
-      expect(service['data'].includes(post)).toBeFalsy();
+      expect(service.posts().includes(post)).toBeFalsy();
   });
 
   it('should not delete any post objects if the post does not exist', () => {
 
-    const data = service['data'];
+    const data = service.posts();
     
     expect(service.deletePost(crypto.randomUUID())).toBeFalsy();
-    expect(service['data']).toEqual(data);
+    expect(service.posts()).toEqual(data);
 
   });
 
   it('should update a post objects content', () => {
       const post = mockPost();
       const content = "Testing!";
-      service['data'].push(post);
+      service.posts().push(post);
 
       service.updatePost(post.id, content);
 
@@ -54,16 +54,16 @@ describe('PostService', () => {
     it('should not update a post objects content if the post does not exist', () => {
 
       const content = "Changed!";
-      const data = service['data'];
+      const data = service.posts();
         
       expect(service.updatePost(crypto.randomUUID(), content)).toBeFalsy();
-      expect(service['data']).toEqual(data);
+      expect(service.posts()).toEqual(data);
 
   });
 
   it('should return a single post object by id', () => {
       const post = mockPost();
-      service['data'].push(post);
+      service.posts().push(post);
 
       expect(service.getPostById(post.id)).toEqual(post);
   });
@@ -79,7 +79,7 @@ describe('PostService', () => {
       const postB = mockUserPost(user.id);
       const postC = mockUserPost(crypto.randomUUID());
 
-      service['data'].push(postA, postB, postC);
+      service.posts().push(postA, postB, postC);
 
       const expectedPosts = [postA, postB];
 
@@ -90,12 +90,12 @@ describe('PostService', () => {
       const postA = mockPost();
       const postB = mockPost();
       const postC = mockPost();
-
-      const expectedPosts = [postA, postB, postC];
       
-      service['data'] = [postA, postB, postC];
+      service.posts().push(postA, postB, postC);
       
-      expect(service.getAllPosts()).toEqual(expectedPosts);
+      expect(service.getAllPosts()).toContain(postA);
+      expect(service.getAllPosts()).toContain(postB);
+      expect(service.getAllPosts()).toContain(postC);
   });
 
   function mockPost(): PostModel {

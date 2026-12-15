@@ -1,10 +1,10 @@
-import { Service } from '@angular/core';
+import { Service, signal } from '@angular/core';
 import { PostModel } from '../types/post-model';
 import { UUID } from './uuid.type';
 
 @Service()
 export class PostService {
-  private data: PostModel[] = [
+  private readonly _posts = signal<PostModel[]>([
     {
       id: '29f48523-d43f-4618-91fe-d7f034ab3257',
       postedById: 'd718b002-d127-47bf-bb46-58145062e6e9', // Kevin
@@ -26,40 +26,37 @@ export class PostService {
       content: "Banana!",
       likedBy: []
     },
-  ]
+  ])
+
+  readonly posts = this._posts.asReadonly();
 
   addPost(item: PostModel): void {
-    this.data.push(item);
+    this._posts.update(posts => [...posts, item]);
   }
 
   deletePost(id: UUID): boolean {
-    const index = this.data.findIndex((post) => post.id == id);
-    if (index > -1) {
-      this.data.splice(index, 1);
-      return true;
-    }
-    return false;
+    if (!this._posts().some(post => post.id === id)) return false;
+    this._posts.update(posts => posts.filter(post => post.id !== id));
+    return true;
   }
 
   updatePost(id: UUID, content: string): boolean {
-    const post = this.data.find((post) => post.id == id);
-    if(post == null) return false;
-
+    const post = this._posts().find(post => post.id === id);
+    if (post == null) return false;
     post.content = content;
+    this._posts.update(posts => [...posts]);
     return true;
   }
 
   getPostById(id: UUID | null): PostModel | undefined {
-    if(id != null) return this.data.find((post) => post.id == id);
-
-    else return undefined;
+    return id != null ? this._posts().find(post => post.id === id) : undefined;
   }
 
   getPostsByAuthor(authorId: UUID): PostModel[] {
-    return this.data.filter((post) => post.postedById == authorId);
+    return this._posts().filter(post => post.postedById === authorId);
   }
 
   getAllPosts(): PostModel[] {
-    return [...this.data];
+    return this._posts();
   }
 }

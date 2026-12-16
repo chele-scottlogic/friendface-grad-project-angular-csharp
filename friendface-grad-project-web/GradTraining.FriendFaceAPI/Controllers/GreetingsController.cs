@@ -11,4 +11,15 @@ public class GreetingsController : ControllerBase
     {
         return "Sup";
     }
+
+    [HttpGet("{locale}")]
+    public ActionResult<string> LocalisedGreeting(string locale)
+    {
+        if (locale == "fr")
+        {
+        return "Bonjour";
+        }
+
+        return "Hello";
+    }
 }

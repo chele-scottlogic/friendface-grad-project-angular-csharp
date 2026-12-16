@@ -8,20 +8,12 @@ namespace GradTraining.FriendFaceAPI.Controllers;
 public class GreetingsController : ControllerBase
 {
     [HttpGet]
-    public ActionResult<string> GetGreeting()
-    {
-        return "Sup";
-    }
+    public ActionResult<string> GetGreeting() => "Sup";
 
     [HttpGet("{locale}")]
     public ActionResult<string> LocalisedGreeting(string locale)
     {
-        if (locale == "fr")
-        {
-        return "Bonjour";
-        }
-
-        return "Hello";
+        return locale == "fr" ? "Bonjour" : "Hello";
     }
 
     [HttpGet("employee")]

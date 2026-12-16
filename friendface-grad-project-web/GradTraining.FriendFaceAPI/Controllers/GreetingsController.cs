@@ -23,4 +23,10 @@ public class GreetingsController : ControllerBase
 
         return new Employee(username);
     }
+
+    [HttpPost("welcome")]
+    public ActionResult<string> Welcome([FromBody] Employee employee)
+    {
+        return $"Welcome {employee.Name}!";
+    }
 }

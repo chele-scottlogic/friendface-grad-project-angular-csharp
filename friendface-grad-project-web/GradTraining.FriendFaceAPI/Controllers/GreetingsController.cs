@@ -1,3 +1,4 @@
+using GradTraining.FriendFaceAPI.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GradTraining.FriendFaceAPI.Controllers;
@@ -21,5 +22,13 @@ public class GreetingsController : ControllerBase
         }
 
         return "Hello";
+    }
+
+    [HttpGet("employee")]
+    public ActionResult<Employee> EmployeeOfTheMonth()
+    {
+        var username = Environment.UserName;
+
+        return new Employee(username);
     }
 }

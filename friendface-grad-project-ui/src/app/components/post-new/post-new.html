@@ -4,7 +4,7 @@
     <label for="author">Name: </label>
     <input id="author" type="text" placeholder="e.g. Felonious Gru" [formControl]="author" maxlength="20" required/>
     <label for="content">Content:</label>
-    <textarea name="content" placeholder="What's going on?" [formControl]="content" required></textarea>
+    <textarea id="content" name="content" placeholder="What's going on?" [formControl]="content" required></textarea>
     <button type="button" name="button" value="button" (click)="submitPost()">
         <span>Add Post</span>
     </button>

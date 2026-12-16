@@ -4,7 +4,9 @@ var builder = WebApplication.CreateBuilder(args);
 
 // register controller services so ASP.NET can discover controller classes
 builder.Services.AddControllers();
-builder.Services.AddTransient<EmployeeOfTheMonthService>();
+builder.Services.AddTransient(
+    _ => new EmployeeOfTheMonthService(formatNamesInUpperCase: true)
+);
 
 var app = builder.Build();
 

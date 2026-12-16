@@ -6,12 +6,28 @@ import { AuthorService } from '../../services/author.service';
 describe('PostNew', () => {
   let component: PostNew;
   let fixture: ComponentFixture<PostNew>;
+  const mockAuthorService = {
+      addData: jest.fn(),
+    };
 
-  it('should create', async () => {
+  const mockPostService = {
+    addPost: jest.fn(),
+  };
+
+  beforeEach(async () => {
+
+    jest.clearAllMocks();
 
     await TestBed.configureTestingModule({
       imports: [PostNew],
+      providers: [
+        { provide: AuthorService, useValue: mockAuthorService },
+        { provide: PostService, useValue: mockPostService }
+      ]
     }).compileComponents();
+  })
+
+  it('should create', async () => {
 
     fixture = TestBed.createComponent(PostNew);
     component = fixture.componentInstance;
@@ -21,22 +37,6 @@ describe('PostNew', () => {
   });
 
   it('should create a new user and post', async () => {
-
-    const mockAuthorService = {
-      addData: jest.fn(),
-    };
-
-    const mockPostService = {
-      addPost: jest.fn(),
-    };
-
-    await TestBed.configureTestingModule({
-      imports: [PostNew],
-      providers: [
-        { provide: AuthorService, useValue: mockAuthorService },
-        { provide: PostService, useValue: mockPostService }
-      ]
-    }).compileComponents();
 
     fixture = TestBed.createComponent(PostNew);
     component = fixture.componentInstance;
@@ -73,22 +73,6 @@ describe('PostNew', () => {
 
   it('should return if input empty values', async () => {
 
-    const mockAuthorService = {
-      addData: jest.fn(),
-    };
-
-    const mockPostService = {
-      addPost: jest.fn(),
-    };
-
-    await TestBed.configureTestingModule({
-      imports: [PostNew],
-      providers: [
-        { provide: AuthorService, useValue: mockAuthorService },
-        { provide: PostService, useValue: mockPostService }
-      ]
-    }).compileComponents();
-
     fixture = TestBed.createComponent(PostNew);
     component = fixture.componentInstance;
     await fixture.whenStable();
@@ -115,22 +99,6 @@ describe('PostNew', () => {
   });
 
     it('should return if input whitespace values', async () => {
-
-    const mockAuthorService = {
-      addData: jest.fn(),
-    };
-
-    const mockPostService = {
-      addPost: jest.fn(),
-    };
-
-    await TestBed.configureTestingModule({
-      imports: [PostNew],
-      providers: [
-        { provide: AuthorService, useValue: mockAuthorService },
-        { provide: PostService, useValue: mockPostService }
-      ]
-    }).compileComponents();
 
     fixture = TestBed.createComponent(PostNew);
     component = fixture.componentInstance;

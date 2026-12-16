@@ -1,5 +1,4 @@
-import { Component, inject, OnInit, input } from '@angular/core';
-import { PostModel } from '../../types/post-model';
+import { Component, computed, inject, input } from '@angular/core';
 import { Post } from '../post/post';
 import { PostService } from '../../services/post.service';
 import { UUID } from '../../services/uuid.type';
@@ -10,21 +9,14 @@ import { UUID } from '../../services/uuid.type';
   styleUrl: './posts.css',
   templateUrl: './posts.html',
 })
-export class Posts implements OnInit {
-  posts: PostModel[] | undefined;
+export class Posts {
 
   authorId = input<UUID>();
 
   private postService = inject(PostService);
 
-  ngOnInit(): void {
-    this.getData();
-  }  
-
-  getData(){
-    const uuid = this.authorId();
-    this.posts = uuid !== undefined
-      ? this.postService.getPostsByAuthor(uuid)
-      : this.postService.getAllPosts();
-  }
+  readonly posts = computed(() => {
+    const authorId = this.authorId();
+    return authorId ? this.postService.getPostsByAuthor(authorId) : this.postService.getAllPosts();
+  });
 }

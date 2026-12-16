@@ -1,0 +1,25 @@
+<form>
+    <h1>Create Post</h1>
+    <hr />
+    <label for="author">Name: </label>
+    <input id="author" type="text" placeholder="e.g. Felonious Gru" [formControl]="author" maxlength="20" required/>
+    <label for="content">Content:</label>
+    <textarea id="content" name="content" placeholder="What's going on?" [formControl]="content" required></textarea>
+    <button type="button" name="button" value="button" (click)="submitPost()">
+        <span>Add Post</span>
+    </button>
+    @if ((author.invalid && (author.dirty || author.touched))
+    || (content.invalid && (content.dirty || content.touched))) {
+        <div class="alert">
+            <p>Post requirements:</p>
+            <ul>
+                @if (author.hasError('required')) {
+                <li>Name is required.</li>
+                }
+                @if (content.hasError('required')) {
+                <li>Content is required.</li>
+                }
+            </ul>
+        </div>
+    }
+</form>

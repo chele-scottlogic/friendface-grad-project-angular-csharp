@@ -1,5 +1,6 @@
-import {Component, input} from '@angular/core';
+import {Component, inject, input} from '@angular/core';
 import { PostModel } from '../../types/post-model';
+import { PostService } from '../../services/post.service';
 
 @Component({
   imports: [],
@@ -9,4 +10,12 @@ import { PostModel } from '../../types/post-model';
 })
 export class Post {
   post = input.required<PostModel>();
+
+  private postService = inject(PostService);
+
+  
+
+  deletePost(): void {
+    this.postService.deletePost(this.post().id);
+  }
 }

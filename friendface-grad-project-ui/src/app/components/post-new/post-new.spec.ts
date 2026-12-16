@@ -25,6 +25,11 @@ describe('PostNew', () => {
         { provide: PostService, useValue: mockPostService }
       ]
     }).compileComponents();
+
+    fixture = TestBed.createComponent(PostNew);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+    fixture.detectChanges();
   })
 
   it('should create', async () => {
@@ -37,11 +42,6 @@ describe('PostNew', () => {
   });
 
   it('should create a new user and post', async () => {
-
-    fixture = TestBed.createComponent(PostNew);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
-    fixture.detectChanges();
 
     const name = "Bob";
     const content = "Hello!";
@@ -73,11 +73,6 @@ describe('PostNew', () => {
 
   it('should return if input empty values', async () => {
 
-    fixture = TestBed.createComponent(PostNew);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
-    fixture.detectChanges();
-
     const name = "";
     const content = "";
 
@@ -99,11 +94,6 @@ describe('PostNew', () => {
   });
 
     it('should return if input whitespace values', async () => {
-
-    fixture = TestBed.createComponent(PostNew);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
-    fixture.detectChanges();
 
     const name = "   ";
     const content = "   ";

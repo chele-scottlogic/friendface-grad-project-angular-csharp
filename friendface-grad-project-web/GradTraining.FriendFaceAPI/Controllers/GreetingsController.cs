@@ -1,4 +1,5 @@
 using GradTraining.FriendFaceAPI.Models;
+using GradTraining.FriendFaceAPI.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GradTraining.FriendFaceAPI.Controllers;
@@ -7,6 +8,14 @@ namespace GradTraining.FriendFaceAPI.Controllers;
 [Route("[controller]")]
 public class GreetingsController : ControllerBase
 {
+
+    private readonly EmployeeOfTheMonthService _employeeService;
+
+    public GreetingsController(EmployeeOfTheMonthService employeeService)
+    {
+        _employeeService = employeeService;
+    }
+
     [HttpGet]
     public ActionResult<string> GetGreeting() => "Sup";
 
@@ -19,9 +28,7 @@ public class GreetingsController : ControllerBase
     [HttpGet("employee")]
     public ActionResult<Employee> EmployeeOfTheMonth()
     {
-        var username = Environment.UserName;
-
-        return new Employee(username);
+        return _employeeService.ComputeEmployeeOfTheMonth();
     }
 
     [HttpPost("welcome")]

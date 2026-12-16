@@ -1,7 +1,10 @@
+using GradTraining.FriendFaceAPI.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // register controller services so ASP.NET can discover controller classes
 builder.Services.AddControllers();
+builder.Services.AddTransient<EmployeeOfTheMonthService>();
 
 var app = builder.Build();
 

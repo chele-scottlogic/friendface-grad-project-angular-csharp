@@ -19,10 +19,21 @@ builder.Services.AddTransient(serviceProvider =>
 builder.Services.AddDbContext<FriendFaceContext>(options =>
     options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
 
+builder.Services.AddSwaggerGen(options =>
+{
+    options.EnableAnnotations();
+});
+
 var app = builder.Build();
 
 // enable routing to controller actions based on attributes like [Route] and [HttpGet]
 app.MapControllers();
 app.MapGet("/", () => "Hello World!");
+
+if (app.Environment.IsDevelopment()) // only in dev mode
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
 
 app.Run();

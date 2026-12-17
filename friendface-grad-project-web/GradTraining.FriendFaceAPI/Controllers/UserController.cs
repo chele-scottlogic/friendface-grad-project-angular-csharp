@@ -18,9 +18,9 @@ public class UserController(FriendFaceContext friendFaceContext) : ControllerBas
     }
 
     [HttpPost]
-    public ActionResult<User> AddUser([FromQuery] [Required] string username)
+    public ActionResult<User> AddUser([FromBody] [Required] UserCreationDTO userCreationDTO)
     {
-        var user = new User { Username = username };
+        var user = new User { Name = userCreationDTO.Name, Avatar = userCreationDTO.Avatar };
 
         _friendFaceContext.Users.Add(user);
         _friendFaceContext.SaveChanges();

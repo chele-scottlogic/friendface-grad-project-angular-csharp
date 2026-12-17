@@ -1,7 +1,6 @@
 using System.ComponentModel.DataAnnotations;
-using GradTraining.FriendFaceAPI.Data;
 using GradTraining.FriendFaceAPI.Models;
-using GradTraining.FriendFaceAPI.Repositories;
+using GradTraining.FriendFaceAPI.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GradTraining.FriendFaceAPI.Controllers;
@@ -10,17 +9,30 @@ namespace GradTraining.FriendFaceAPI.Controllers;
 [Route("[controller]")]
 public class UserController : Controller
 {
-    private IUserRepository _userRepository;
+    private readonly IUserService _userService;
 
-    public UserController(IUserRepository userRepository)
+    public UserController(IUserService userService)
     {
-        _userRepository = userRepository;
+        _userService = userService;
     }
 
     [HttpGet]
     public ActionResult<IEnumerable<User>> GetUsers()
     {
-        return Ok(_userRepository.GetUsers());
+        return Ok(_userService.GetAllUsers());
+    }
+
+    [HttpGet("{userId}")]
+    public ActionResult<User> GetUserById([FromRoute] Guid userId)
+    {
+        return Ok(_userService.GetUserById(userId));
+    }
+
+    [HttpDelete("{userId}")]
+    public ActionResult DeleteUser([FromRoute] Guid userId)
+    {
+        _userService.DeleteUser(userId);
+        return Ok();
     }
 
     [HttpPost]
@@ -28,8 +40,7 @@ public class UserController : Controller
     {
         var user = new User { name = userCreationDTO.Name, avatar = userCreationDTO.Avatar };
 
-        _userRepository.AddUser(user);
-        _userRepository.Save();
+        _userService.AddUser(user);
 
         return Ok(user);
     }

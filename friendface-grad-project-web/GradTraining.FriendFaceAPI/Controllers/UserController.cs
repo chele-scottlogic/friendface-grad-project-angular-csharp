@@ -38,6 +38,8 @@ public class UserController : Controller
     [HttpPost]
     public ActionResult<User> AddUser([FromBody] [Required] UserCreationDTO userCreationDTO)
     {
+        if(!userCreationDTO.validate()) throw new BadHttpRequestException("Invalid user data input");
+        
         var user = new User { name = userCreationDTO.Name, avatar = userCreationDTO.Avatar };
 
         _userService.AddUser(user);

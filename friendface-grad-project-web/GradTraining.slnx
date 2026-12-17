@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="GradTraining.Attributes.Tests/GradTraining.Attributes.Tests.csproj" />
   <Project Path="GradTraining.Attributes/GradTraining.Attributes.csproj" />
+  <Project Path="GradTraining.FriendFaceAPI/GradTraining.FriendFaceAPI.csproj" />
 </Solution>

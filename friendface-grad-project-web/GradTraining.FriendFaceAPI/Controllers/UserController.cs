@@ -25,7 +25,8 @@ public class UserController : Controller
     [HttpGet("{userId}")]
     public ActionResult<User> GetUserById([FromRoute] Guid userId)
     {
-        return Ok(_userService.GetUserById(userId));
+        var user = _userService.GetUserById(userId);
+        return user == null ? NotFound() : Ok(_userService.GetUserById(userId));
     }
 
     [HttpDelete("{userId}")]
@@ -38,8 +39,8 @@ public class UserController : Controller
     [HttpPost]
     public ActionResult<User> AddUser([FromBody] [Required] UserCreationDTO userCreationDTO)
     {
-        if(!userCreationDTO.validate()) throw new BadHttpRequestException("Invalid user data input");
-        
+        if(!userCreationDTO.validate()) return BadRequest();
+
         var user = new User { name = userCreationDTO.Name, avatar = userCreationDTO.Avatar };
 
         _userService.AddUser(user);

@@ -6,7 +6,7 @@ namespace GradTraining.FriendFaceAPI.Controllers;
 
 [ApiController]
 [Route("[controller]")]
-public class UsersController(FriendFaceContext friendFaceContext) : ControllerBase
+public class UserController(FriendFaceContext friendFaceContext) : ControllerBase
 {
     private readonly FriendFaceContext _friendFaceContext = friendFaceContext;
 

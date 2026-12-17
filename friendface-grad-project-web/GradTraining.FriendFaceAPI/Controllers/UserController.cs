@@ -1,29 +1,35 @@
 using System.ComponentModel.DataAnnotations;
 using GradTraining.FriendFaceAPI.Data;
 using GradTraining.FriendFaceAPI.Models;
+using GradTraining.FriendFaceAPI.Repositories;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GradTraining.FriendFaceAPI.Controllers;
 
 [ApiController]
 [Route("[controller]")]
-public class UserController(FriendFaceContext friendFaceContext) : ControllerBase
+public class UserController : Controller
 {
-    private readonly FriendFaceContext _friendFaceContext = friendFaceContext;
+    private IUserRepository _userRepository;
+
+    public UserController(IUserRepository userRepository)
+    {
+        _userRepository = userRepository;
+    }
 
     [HttpGet]
     public ActionResult<IEnumerable<User>> GetUsers()
     {
-        return Ok(_friendFaceContext.Users.ToList());
+        return Ok(_userRepository.GetUsers());
     }
 
     [HttpPost]
     public ActionResult<User> AddUser([FromBody] [Required] UserCreationDTO userCreationDTO)
     {
-        var user = new User { Name = userCreationDTO.Name, Avatar = userCreationDTO.Avatar };
+        var user = new User { name = userCreationDTO.Name, avatar = userCreationDTO.Avatar };
 
-        _friendFaceContext.Users.Add(user);
-        _friendFaceContext.SaveChanges();
+        _userRepository.AddUser(user);
+        _userRepository.Save();
 
         return Ok(user);
     }

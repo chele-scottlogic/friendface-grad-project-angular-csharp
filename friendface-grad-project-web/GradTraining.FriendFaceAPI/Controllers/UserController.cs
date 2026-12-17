@@ -26,7 +26,7 @@ public class UserController : Controller
     public ActionResult<User> GetUserById([FromRoute] Guid userId)
     {
         var user = _userService.GetUserById(userId);
-        return user == null ? NotFound() : Ok(_userService.GetUserById(userId));
+        return user == null ? NotFound() : Ok(user);
     }
 
     [HttpDelete("{userId}")]

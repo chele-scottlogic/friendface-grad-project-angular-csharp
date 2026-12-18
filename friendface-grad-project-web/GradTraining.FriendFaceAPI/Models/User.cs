@@ -7,5 +7,8 @@ namespace GradTraining.FriendFaceAPI.Models;
 public class User
 {
     [Key]
-    public string Username { get; set; } = string.Empty;
+    public Guid user_id { get; set; } = Guid.NewGuid();
+    
+    public string name { get; set; } = string.Empty;
+    public string avatar { get; set; } = "#F5F5F5";
 }

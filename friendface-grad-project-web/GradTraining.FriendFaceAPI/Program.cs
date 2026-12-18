@@ -2,6 +2,7 @@ using GradTraining.FriendFaceAPI.Services;
 using Microsoft.EntityFrameworkCore;
 using Pomelo.EntityFrameworkCore.MySql.Infrastructure;
 using GradTraining.FriendFaceAPI.Data;
+using GradTraining.FriendFaceAPI.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
@@ -18,6 +19,9 @@ builder.Services.AddTransient(serviceProvider =>
 
 builder.Services.AddDbContext<FriendFaceContext>(options =>
     options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
+
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IUserService, UserService>();
 
 builder.Services.AddSwaggerGen(options =>
 {

@@ -4,7 +4,8 @@ on:
   pull_request:
     branches: [ "main" ]
     paths:
-      - "friendface-grad-project-web/**"
+      - "friendface-grad-project-web/GradTraining.FriendFaceAPI/**"
+      - "friendface-grad-project-web/GradTraining.FriendFaceAPI.Tests/**"
       - ".github/workflows/dotnet.yml"
 
 jobs:
@@ -23,11 +24,17 @@ jobs:
       with:
         dotnet-version: 10.0.405
     - name: Restore dependencies
-      run: dotnet restore
+      run: dotnet restore GradTraining.FriendFaceAPI.Tests/GradTraining.FriendFaceAPI.Tests.csproj
     - name: Build
-      run: dotnet build --no-restore --configuration Release
+      run: dotnet build GradTraining.FriendFaceAPI.Tests/GradTraining.FriendFaceAPI.Tests.csproj --no-restore --configuration Release
     - name: Test
       run: >
         dotnet test GradTraining.FriendFaceAPI.Tests/GradTraining.FriendFaceAPI.Tests.csproj
         --no-build --configuration Release
         --logger trx --results-directory TestResults
+    - name: Upload test results
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: test-results
+        path: friendface-grad-project-web/TestResults

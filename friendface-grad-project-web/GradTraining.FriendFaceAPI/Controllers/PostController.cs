@@ -25,7 +25,8 @@ public class PostController : Controller
     [HttpGet("user/{userId}")]
     public ActionResult<IEnumerable<Post>> GetPostsByUser([FromRoute] Guid userId)
     {
-        return Ok(_postService.GetPostsByUser(userId));
+        var posts = _postService.GetPostsByUser(userId);
+        return posts == null ? NotFound() : Ok(posts);
     }
 
 

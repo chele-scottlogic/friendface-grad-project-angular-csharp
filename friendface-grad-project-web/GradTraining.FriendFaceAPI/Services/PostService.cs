@@ -6,14 +6,20 @@ namespace GradTraining.FriendFaceAPI.Services;
 public class PostService : IPostService
 {
     private IPostRepository _postRepository;
+    private IUserRepository _userRepository;
 
-    public PostService(IPostRepository postRepository)
+    public PostService(IPostRepository postRepository, IUserRepository userRepository)
     {
         _postRepository = postRepository;
+        _userRepository = userRepository;
     }
 
     public IEnumerable<Post> GetAllPosts() => _postRepository.GetPosts();
-    public IEnumerable<Post> GetPostsByUser(Guid userId) => _postRepository.GetPostsByUser(userId);
+    public IEnumerable<Post>? GetPostsByUser(Guid userId)
+    {
+        if (_userRepository.GetById(userId) == null) return null;
+        return _postRepository.GetPostsByUser(userId);
+    }
 
     public Post? GetPostById(Guid postId) => _postRepository.GetById(postId);
 

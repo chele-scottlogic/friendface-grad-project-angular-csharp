@@ -90,7 +90,7 @@ public class PostControllerTests
     [Fact]
     public void AddPost_validInput_returnStatus201()
     {
-        PostCreationDTO postCreationDTO = new PostCreationDTO { Content = "Testing!", UserId = Guid.NewGuid() };
+        PostCreationDTO postCreationDTO = new PostCreationDTO(Content: "Testing!", UserId: Guid.NewGuid());
 
         var postServiceMock = new Mock<IPostService>();
         
@@ -108,7 +108,7 @@ public class PostControllerTests
     public void AddPost_invalidInput_throwsBadRequestException(string? content)
     {
         Post post = new Post { content = content! };
-        PostCreationDTO postCreationDTO = new PostCreationDTO { Content = content!, UserId = Guid.NewGuid() };
+        PostCreationDTO postCreationDTO = new PostCreationDTO(Content: content!, UserId: Guid.NewGuid());
 
         var postServiceMock = new Mock<IPostService>();
         

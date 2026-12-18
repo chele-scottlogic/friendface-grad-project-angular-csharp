@@ -25,6 +25,25 @@ public class PostServiceTests
     }
 
     [Fact]
+    public void GetPostsByUser_existingId_returnsPostList()
+    {
+        var userId = Guid.NewGuid();
+        var postA = new Post { post_id = Guid.NewGuid(), content = "Shalom", posted_by = userId };
+        var postB = new Post { post_id = Guid.NewGuid(), content = "Bish Bosh", posted_by = userId };
+
+        IEnumerable<Post> expectedList = new List<Post> {postA, postB};
+
+        var postRepositoryMock = new Mock<IPostRepository>();
+        postRepositoryMock.Setup(m => m.GetPostsByUser(userId)).Returns(expectedList);
+
+        var postService = new PostService(postRepositoryMock.Object);
+        var actualList = postService.GetPostsByUser(userId);
+
+        Assert.Equal(expectedList, actualList);
+        postRepositoryMock.Verify(m => m.GetPostsByUser(userId), Times.Once);
+    }
+
+    [Fact]
     public void GetAllPosts_validPostList_returnAllPosts()
     {
         Post postA = new Post { content = "Test Test", posted_by = Guid.NewGuid() };

@@ -20,18 +20,15 @@ public class PostService : IPostService
     public void AddPost(Post post) 
     {
         _postRepository.AddPost(post);
-        _postRepository.Save();
     }
     
     public void DeletePost(Guid postId)
     {
         _postRepository.DeletePost(postId);
-        _postRepository.Save();
     }
     
     public void EditPost(Guid postId, string content)
     {
         _postRepository.EditPost(postId, content);
-        _postRepository.Save();
     }
 }

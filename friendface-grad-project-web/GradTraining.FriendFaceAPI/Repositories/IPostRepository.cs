@@ -10,5 +10,4 @@ public interface IPostRepository
     void AddPost(Post post);
     void DeletePost(Guid PostId);
     void EditPost(Guid postId, string content);
-    void Save();
 }

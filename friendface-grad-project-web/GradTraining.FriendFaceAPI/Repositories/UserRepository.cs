@@ -16,7 +16,11 @@ public class UserRepository : IUserRepository
     
     public User? GetById(Guid userId) => _context.Users.Find(userId);
 
-    public void AddUser(User user) => _context.Users.Add(user);
+    public void AddUser(User user)
+    {
+        _context.Users.Add(user);
+        _context.SaveChanges();
+    }
 
     public void DeleteUser(Guid userId)
     {
@@ -25,8 +29,7 @@ public class UserRepository : IUserRepository
         if(user != null)
         {
             _context.Users.Remove(user);
+            _context.SaveChanges();
         }
     }
-
-    public void Save() => _context.SaveChanges();
 }

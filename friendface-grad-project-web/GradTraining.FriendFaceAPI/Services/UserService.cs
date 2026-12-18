@@ -16,15 +16,7 @@ public class UserService : IUserService
 
     public User? GetUserById(Guid userId) => _userRepository.GetById(userId);
 
-    public void AddUser(User user) 
-    {
-        _userRepository.AddUser(user);
-        _userRepository.Save();
-    }
+    public void AddUser(User user) => _userRepository.AddUser(user);
     
-    public void DeleteUser(Guid userId)
-    {
-        _userRepository.DeleteUser(userId);
-        _userRepository.Save();
-    }
+    public void DeleteUser(Guid userId) => _userRepository.DeleteUser(userId);
 }

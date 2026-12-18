@@ -8,5 +8,4 @@ public interface IUserRepository
     User? GetById(Guid userId);
     void AddUser(User user);
     void DeleteUser(Guid UserId);
-    void Save();
 }

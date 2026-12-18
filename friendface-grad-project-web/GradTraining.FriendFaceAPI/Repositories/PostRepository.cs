@@ -16,7 +16,11 @@ public class PostRepository : IPostRepository
     public IEnumerable<Post> GetPostsByUser(Guid userId) => _context.Posts.Where(post => post.posted_by == userId);
     public Post? GetById(Guid postId) => _context.Posts.Find(postId);
 
-    public void AddPost(Post post) => _context.Posts.Add(post);
+    public void AddPost(Post post)
+    {
+        _context.Posts.Add(post);
+        _context.SaveChanges();
+    }
 
     public void DeletePost(Guid postId)
     {
@@ -25,6 +29,7 @@ public class PostRepository : IPostRepository
         if(post != null)
         {
             _context.Posts.Remove(post);
+            _context.SaveChanges();
         }
     }
 
@@ -35,8 +40,7 @@ public class PostRepository : IPostRepository
         if(post != null)
         {
             post.content = content;
+            _context.SaveChanges();
         }
     }
-
-    public void Save() => _context.SaveChanges();
 }

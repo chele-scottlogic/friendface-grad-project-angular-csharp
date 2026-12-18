@@ -27,4 +27,39 @@ public class PostControllerTests
         Assert.Equal(expectedList, okResult.Value);
         postServiceMock.Verify(m => m.GetAllPosts(), Times.Once);
     }
+
+    [Fact]
+    public void GetPostById_returnsSinglePost()
+    {
+        var postId = Guid.NewGuid();
+
+        Post postA = new Post { post_id = postId, content = "Hello", posted_by = Guid.NewGuid() };
+
+        var postServiceMock = new Mock<IPostService>();
+        postServiceMock.Setup(m => m.GetPostById(postId)).Returns(postA);
+        
+        var postController = new PostController(postServiceMock.Object);
+        var result = postController.GetPostById(postId).Result;
+
+        var okResult = Assert.IsType<OkObjectResult>(result);
+
+        Assert.Equal(postA, okResult.Value);
+        postServiceMock.Verify(m => m.GetPostById(postId), Times.Once);
+    }
+
+
+    [Fact]
+    public void GetPostById_invalidPost_throwsNotFoundException()
+    {
+        var id = Guid.NewGuid();
+
+        var postServiceMock = new Mock<IPostService>();
+        postServiceMock.Setup(m => m.GetPostById(id)).Returns(() => null);
+        
+        var postController = new PostController(postServiceMock.Object);
+        var result = postController.GetPostById(id).Result;
+
+        Assert.IsType<NotFoundResult>(result);
+        postServiceMock.Verify(m => m.GetPostById(id), Times.Once);
+    }
 }

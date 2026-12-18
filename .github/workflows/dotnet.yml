@@ -25,9 +25,8 @@ jobs:
     - name: Restore dependencies
       run: dotnet restore
     - name: Build
-      run: dotnet build GradTraining.FriendFaceAPI --no-restore --configuration Release
+      run: dotnet build GradTraining.FriendFaceAPI --no-restore
     - name: Test
       run: >
         dotnet test GradTraining.FriendFaceAPI.Tests/GradTraining.FriendFaceAPI.Tests.csproj
-        --no-build --configuration Release
-        --logger trx --results-directory TestResults
+        --no-build

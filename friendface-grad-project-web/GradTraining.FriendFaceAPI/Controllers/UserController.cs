@@ -39,7 +39,7 @@ public class UserController : Controller
     [HttpPost]
     public ActionResult<User> AddUser([FromBody] [Required] UserCreationDTO userCreationDTO)
     {
-        if(!userCreationDTO.validate()) return BadRequest();
+        if(!userCreationDTO.Validate()) return BadRequest();
 
         var user = new User { name = userCreationDTO.Name, avatar = userCreationDTO.Avatar };
 

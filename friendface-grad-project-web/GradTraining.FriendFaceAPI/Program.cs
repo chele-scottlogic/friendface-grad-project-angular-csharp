@@ -22,6 +22,8 @@ builder.Services.AddDbContext<FriendFaceContext>(options =>
 
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IPostRepository, PostRepository>();
+builder.Services.AddScoped<IPostService, PostService>();
 
 builder.Services.AddSwaggerGen(options =>
 {

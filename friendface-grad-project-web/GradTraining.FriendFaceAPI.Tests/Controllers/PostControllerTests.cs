@@ -62,4 +62,36 @@ public class PostControllerTests
         Assert.IsType<NotFoundResult>(result);
         postServiceMock.Verify(m => m.GetPostById(id), Times.Once);
     }
+
+    [Fact]
+    public void AddPost_validInput_returnStatus201()
+    {
+        PostCreationDTO postCreationDTO = new PostCreationDTO { Content = "Testing!", UserId = Guid.NewGuid() };
+
+        var postServiceMock = new Mock<IPostService>();
+        
+        var postController = new PostController(postServiceMock.Object);
+        var result = postController.AddPost(postCreationDTO).Result;
+
+        Assert.IsType<OkObjectResult>(result);
+        postServiceMock.Verify(m => m.AddPost(It.IsAny<Post>()), Times.Once);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("   ")]
+    [InlineData(null)]
+    public void AddPost_invalidInput_throwsBadRequestException(string? content)
+    {
+        Post post = new Post { content = content! };
+        PostCreationDTO postCreationDTO = new PostCreationDTO { Content = content!, UserId = Guid.NewGuid() };
+
+        var postServiceMock = new Mock<IPostService>();
+        
+        var postController = new PostController(postServiceMock.Object);
+        var result = postController.AddPost(postCreationDTO).Result;
+
+        Assert.IsType<BadRequestResult>(result);
+        postServiceMock.Verify(m => m.AddPost(It.IsAny<Post>()), Times.Never);
+    }
 }

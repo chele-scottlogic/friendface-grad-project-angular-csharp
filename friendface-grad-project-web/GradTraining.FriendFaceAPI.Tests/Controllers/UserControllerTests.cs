@@ -69,7 +69,7 @@ public class UserControllerTests
     {
         var name = "Kevin";
         var avatar = "#F5F5F5";
-        UserCreationDTO userCreationDTO = new UserCreationDTO { Name = name, Avatar = avatar };
+        UserCreationDTO userCreationDTO = new UserCreationDTO(Name: name, Avatar: avatar);
 
         var userServiceMock = new Mock<IUserService>();
         
@@ -91,7 +91,7 @@ public class UserControllerTests
     public void AddUser_invalidInput_throwsBadRequestException(string? name, string? avatar)
     {
         User user = new User { name = name!, avatar = avatar! };
-        UserCreationDTO userCreationDTO = new UserCreationDTO { Name = name!, Avatar = avatar! };
+        UserCreationDTO userCreationDTO = new UserCreationDTO(Name: name!, Avatar: avatar!);
 
         var userServiceMock = new Mock<IUserService>();
         

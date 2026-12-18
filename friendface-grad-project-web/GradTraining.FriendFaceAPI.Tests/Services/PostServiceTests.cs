@@ -23,4 +23,22 @@ public class PostServiceTests
         Assert.Equal(expectedPost, actualPost);
         postRepositoryMock.Verify(m => m.GetById(id), Times.Once);
     }
+
+    [Fact]
+    public void GetAllPosts_validPostList_returnAllPosts()
+    {
+        Post postA = new Post { content = "Test Test", posted_by = Guid.NewGuid() };
+        Post postB = new Post { content = "Bing Bong", posted_by = Guid.NewGuid() };
+
+        IEnumerable<Post> expectedList = new List<Post> {postA, postB};
+
+        var postRepositoryMock = new Mock<IPostRepository>();
+        postRepositoryMock.Setup(m => m.GetPosts()).Returns(expectedList);
+
+        var postService = new PostService(postRepositoryMock.Object);
+        var actualList = postService.GetAllPosts();
+
+        Assert.Equal(expectedList, actualList);
+        postRepositoryMock.Verify(m => m.GetPosts(), Times.Once);
+    }
 }

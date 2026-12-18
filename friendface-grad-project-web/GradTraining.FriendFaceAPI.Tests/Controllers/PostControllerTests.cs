@@ -47,6 +47,30 @@ public class PostControllerTests
         postServiceMock.Verify(m => m.GetPostById(postId), Times.Once);
     }
 
+    [Fact]
+    public void GetPostsByUser_returnsPostList()
+    {
+        var userId = Guid.NewGuid();
+
+        var postIdA = Guid.NewGuid();
+        Post postA = new Post { post_id = postIdA, content = "Hello", posted_by = userId };
+
+        var postIdB = Guid.NewGuid();
+        Post postB = new Post { post_id = postIdB, content = "Hi!", posted_by = userId };
+
+        IEnumerable<Post> expectedList = new List<Post> {postA, postB};
+
+        var postServiceMock = new Mock<IPostService>();
+        postServiceMock.Setup(m => m.GetPostsByUser(userId)).Returns(expectedList);
+        
+        var postController = new PostController(postServiceMock.Object);
+        var result = postController.GetPostsByUser(userId).Result;
+
+        var okResult = Assert.IsType<OkObjectResult>(result);
+
+        Assert.Equal(expectedList, okResult.Value);
+        postServiceMock.Verify(m => m.GetPostsByUser(userId), Times.Once);
+    }
 
     [Fact]
     public void GetPostById_invalidPost_throwsNotFoundException()

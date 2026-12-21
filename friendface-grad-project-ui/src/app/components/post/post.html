@@ -1,12 +1,12 @@
 <div class="post-container">
     <div class="post-info">
-        <h1>{{post().postedById}}</h1>
+        <h1>{{post().posted_by}}</h1>
         <p class="post-date">{{post().date}}</p>
     </div>
     <p>{{post().content}}</p>
     <hr>
     <div class="post-actions">
-    <p>{{post().likedBy.length}} likes</p>
+    <!-- <p>{{post().likedBy.length}} likes</p> -->
         <button type="button" class="delete-post action" (click)="deletePost()">
             <img src="./delete.svg" alt="">
         </button>

@@ -33,6 +33,17 @@ export class PostService {
         })
       ).subscribe(posts => this._posts.set(posts));
     }
+
+    fetchPostById(id: UUID): void {
+      this.http.get<PostModel>(this.apiUrl + "/" + id).pipe(
+        catchError(error => {
+          console.error('Error fetching posts:', error);
+          return of([]);
+        })
+      ).subscribe(post => {
+        return post;
+      });
+    }
   
     addPost(postCreationDTO: PostCreationDTO): void {
       this.http.post<PostModel>(this.apiUrl, postCreationDTO).pipe(
@@ -60,15 +71,4 @@ export class PostService {
   //   return true;
   // }
 
-  // getPostById(id: UUID | null): PostModel | undefined {
-  //   return id != null ? this._posts().find(post => post.post_id === id) : undefined;
-  // }
-
-  // getPostsByAuthor(authorId: UUID): PostModel[] {
-  //   return this._posts().filter(post => post.posted_by === authorId);
-  // }
-
-  // getAllPosts(): PostModel[] {
-  //   return this._posts();
-  // }
 }

@@ -33,15 +33,15 @@ export class PostService {
           })
       ).subscribe(post => this._posts.update(posts => [...posts, post]));
     }
-  // addPost(item: PostModel): void {
-  //   // this._posts.update(posts => [...posts, item]);
-  // }
 
-  // deletePost(id: UUID): boolean {
-  //   // if (!this._posts().some(post => post.id === id)) return false;
-  //   // this._posts.update(posts => posts.filter(post => post.id !== id));
-  //   return true;
-  // }
+    deletePost(id: UUID): void {
+      this.http.delete<PostModel>(this.apiUrl + "/" + id).pipe(
+          catchError(error => {
+              console.error('Error creating post:', error);
+              return EMPTY;
+          })
+      ).subscribe(() => this._posts.update(posts => posts.filter(post => post.post_id !== id)));
+    }
 
   // updatePost(id: UUID, content: string): boolean {
   //   // const post = this._posts().find(post => post.id === id);

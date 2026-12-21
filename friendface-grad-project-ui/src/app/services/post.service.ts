@@ -37,7 +37,7 @@ export class PostService {
     fetchPostById(id: UUID): void {
       this.http.get<PostModel>(this.apiUrl + "/" + id).pipe(
         catchError(error => {
-          console.error('Error fetching posts:', error);
+          console.error('Error fetching post:', error);
           return of([]);
         })
       ).subscribe(post => {
@@ -57,7 +57,7 @@ export class PostService {
     deletePost(id: UUID): void {
       this.http.delete<PostModel>(this.apiUrl + "/" + id).pipe(
           catchError(error => {
-              console.error('Error creating post:', error);
+              console.error('Error deleting post:', error);
               return EMPTY;
           })
       ).subscribe(() => this._posts.update(posts => posts.filter(post => post.post_id !== id)));

@@ -63,12 +63,16 @@ export class PostService {
       ).subscribe(() => this._posts.update(posts => posts.filter(post => post.post_id !== id)));
     }
 
-  // updatePost(id: UUID, content: string): boolean {
-  //   // const post = this._posts().find(post => post.id === id);
-  //   // if (post == null) return false;
-  //   // post.content = content;
-  //   // this._posts.update(posts => [...posts]);
-  //   return true;
-  // }
+    updatePost(id: UUID, content: string): void {
+      this.http.patch<PostModel>(this.apiUrl + "/" + id, content).pipe(
+        catchError(error => {
+          console.error('Error editing post:', error);
+          return EMPTY;
+        })
+      ).subscribe(post => {
+        post.content = content;
+        this._posts.update(posts => [...posts]);
+      })
+    }
 
 }

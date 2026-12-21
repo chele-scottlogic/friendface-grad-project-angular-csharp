@@ -32,9 +32,3 @@ jobs:
         dotnet test GradTraining.FriendFaceAPI.Tests/GradTraining.FriendFaceAPI.Tests.csproj
         --no-build --configuration Release
         --logger trx --results-directory TestResults
-    - name: Upload test results
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: test-results
-        path: friendface-grad-project-web/TestResults

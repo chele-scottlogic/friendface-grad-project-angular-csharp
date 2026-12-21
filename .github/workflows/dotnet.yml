@@ -1,0 +1,34 @@
+name: .NET
+
+on:
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - "friendface-grad-project-web/GradTraining.FriendFaceAPI/**"
+      - "friendface-grad-project-web/GradTraining.FriendFaceAPI.Tests/**"
+      - ".github/workflows/dotnet.yml"
+
+jobs:
+  build:
+
+    defaults:
+      run:
+        working-directory: friendface-grad-project-web
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 10.0.405
+    - name: Restore dependencies
+      run: dotnet restore GradTraining.FriendFaceAPI.Tests/GradTraining.FriendFaceAPI.Tests.csproj
+    - name: Build
+      run: dotnet build GradTraining.FriendFaceAPI.Tests/GradTraining.FriendFaceAPI.Tests.csproj --no-restore --configuration Release
+    - name: Test
+      run: >
+        dotnet test GradTraining.FriendFaceAPI.Tests/GradTraining.FriendFaceAPI.Tests.csproj
+        --no-build --configuration Release
+        --logger trx --results-directory TestResults

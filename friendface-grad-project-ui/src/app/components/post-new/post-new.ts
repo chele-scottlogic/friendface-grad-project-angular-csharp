@@ -12,8 +12,9 @@ import { AuthorService } from '../../services/author.service';
 export class PostNew {
   author = new FormControl('');
   content = new FormControl('');
+
+  constructor(private postService: PostService) {}
   
-  private postService = inject(PostService);
   private authorService = inject(AuthorService);
 
   submitPost(): void {
@@ -34,7 +35,8 @@ export class PostNew {
       const newUserId = crypto.randomUUID();
 
       this.authorService.addData({id: newUserId, name: authorValue, avatar: "#ffeb32"});
-      this.postService.addPost({id: crypto.randomUUID(), postedById: newUserId, date: new Date().toLocaleDateString(), content: contentValue, likedBy: []});
+      // this.postService.addPost({post_id: crypto.randomUUID(), posted_by: newUserId, date: new Date().toLocaleDateString(), content: contentValue, likedBy: []});
+      this.postService.addPost({userId: newUserId, content: contentValue});
 
       this.author.reset("");
       this.content.reset("");

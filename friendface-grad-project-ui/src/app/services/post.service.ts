@@ -24,6 +24,15 @@ export class PostService {
         })
       ).subscribe(posts => this._posts.set(posts));
     }
+
+    fetchPostsByUser(userId: UUID): void {
+      this.http.get<PostModel[]>(this.apiUrl + "/user/" + userId).pipe(
+        catchError(error => {
+          console.error('Error fetching posts:', error);
+          return of([]);
+        })
+      ).subscribe(posts => this._posts.set(posts));
+    }
   
     addPost(postCreationDTO: PostCreationDTO): void {
       this.http.post<PostModel>(this.apiUrl, postCreationDTO).pipe(

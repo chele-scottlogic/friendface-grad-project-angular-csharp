@@ -19,8 +19,7 @@ export class Posts {
   }
   ngOnInit(): void {
     // Fetch posts on component initialization
-    // const authorId = this.authorId();
-    // authorId ? this.postService.getPostsByAuthor(authorId) : this.postService.getAllPosts();
-    this.postService.fetchPosts();
+    const authorId = this.authorId();
+    authorId ? this.postService.fetchPostsByUser(authorId) : this.postService.fetchPosts();
   }
 }

@@ -74,7 +74,7 @@ describe('AuthorProfile', () => {
     });
 
   function mockPost(content: string): PostModel {
-      return { id: crypto.randomUUID(), postedById: crypto.randomUUID(), date: "", content: content, likedBy: [] } as PostModel;
+      return { post_id: crypto.randomUUID(), posted_by: crypto.randomUUID(), date: "", content: content, likedBy: [] } as PostModel;
   }
 
   function mockUser(name: string): UserModel {

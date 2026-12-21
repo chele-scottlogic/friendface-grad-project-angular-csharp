@@ -27,7 +27,7 @@ describe('PostService', () => {
       const post = mockPost();
       service.posts().push(post);
 
-      service.deletePost(post.id);
+      service.deletePost(post.post_id);
 
       expect(service.posts().includes(post)).toBeFalsy();
   });
@@ -46,7 +46,7 @@ describe('PostService', () => {
       const content = "Testing!";
       service.posts().push(post);
 
-      service.updatePost(post.id, content);
+      service.updatePost(post.post_id, content);
 
       expect(post.content).toEqual(content);
   });
@@ -65,7 +65,7 @@ describe('PostService', () => {
       const post = mockPost();
       service.posts().push(post);
 
-      expect(service.getPostById(post.id)).toEqual(post);
+      expect(service.getPostById(post.post_id)).toEqual(post);
   });
 
   it('should return undefined if post is not found by id', () => {
@@ -99,11 +99,11 @@ describe('PostService', () => {
   });
 
   function mockPost(): PostModel {
-        return { id: crypto.randomUUID(), postedById: crypto.randomUUID(), date: "", content: "", likedBy: [] } as PostModel;
+        return { post_id: crypto.randomUUID(), posted_by: crypto.randomUUID(), date: "", content: "", likedBy: [] } as PostModel;
     }
 
   function mockUserPost(postedById: string): PostModel {
-        return { id: crypto.randomUUID(), postedById: postedById, date: "", content: "", likedBy: [] } as PostModel;
+        return { post_id: crypto.randomUUID(), posted_by: postedById, date: "", content: "", likedBy: [] } as PostModel;
     }
 
   function mockUser(): UserModel {

@@ -7,6 +7,14 @@ using GradTraining.FriendFaceAPI.Repositories;
 var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAngularDev", policy =>
+        policy.WithOrigins("http://localhost:4200")
+              .AllowAnyHeader()
+              .AllowAnyMethod());
+});
+
 // register controller services so ASP.NET can discover controller classes
 builder.Services.AddControllers();
 builder.Services.AddTransient(serviceProvider =>
@@ -31,6 +39,8 @@ builder.Services.AddSwaggerGen(options =>
 });
 
 var app = builder.Build();
+
+app.UseCors("AllowAngularDev");
 
 // enable routing to controller actions based on attributes like [Route] and [HttpGet]
 app.MapControllers();

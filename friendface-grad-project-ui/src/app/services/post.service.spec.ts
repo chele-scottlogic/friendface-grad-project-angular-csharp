@@ -1,10 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { PostService } from './post.service';
-import { provideHttpClientTesting, HttpTestingController, HttpClientTestingModule } from '@angular/common/http/testing';
+import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { PostCreationDTO } from '../types/post-creation-dto';
-import { PostModel } from '../types/post-model';
-import { UserModel } from '../types/user-model';
 
 describe('PostServiceHTTP', () => {
     let service: PostService;
@@ -68,7 +66,7 @@ describe('PostServiceHTTP', () => {
 
 
     it('should throw error when GET fails using fetchPosts', () => {
-        jest.spyOn(console, 'error').mockImplementation(() => {});
+        jest.spyOn(console, 'error').mockImplementation();
         service.fetchPosts();
 
         httpMock.expectOne(API_URL).flush('Server error', { status: 500, statusText: 'Server Error' });
@@ -89,7 +87,7 @@ describe('PostServiceHTTP', () => {
 
 
     it('should throw error when GET fails using fetchPostsByUser', () => {
-        jest.spyOn(console, 'error').mockImplementation(() => {});
+        jest.spyOn(console, 'error').mockImplementation();
         const userId = "d718b002-d127-47bf-bb46-58145062e6e9";
 
         service.fetchPostsByUser(userId);
@@ -112,7 +110,7 @@ describe('PostServiceHTTP', () => {
 
 
     it('should throw error when GET fails using fetchPostById', () => {
-        jest.spyOn(console, 'error').mockImplementation(() => {});
+        jest.spyOn(console, 'error').mockImplementation();
         const postId = "29f48523-d43f-4618-91fe-d7f034ab3257";
 
         service.fetchPostById(postId);
@@ -124,7 +122,7 @@ describe('PostServiceHTTP', () => {
 
     it('should make POST request using addPost', () => {
         
-        var postCreationDTO = mockPostCreationDTO();
+        const postCreationDTO = mockPostCreationDTO();
         service.addPost(postCreationDTO);
 
         const req = httpMock.expectOne(API_URL);
@@ -134,8 +132,8 @@ describe('PostServiceHTTP', () => {
     });
 
     it('should throw error when POST fails using addPost', () => {
-        jest.spyOn(console, 'error').mockImplementation(() => {});
-        var postCreationDTO = mockPostCreationDTO();
+        jest.spyOn(console, 'error').mockImplementation();
+        const postCreationDTO = mockPostCreationDTO();
         service.addPost(postCreationDTO);
 
         httpMock.expectOne(API_URL).flush('Server error', { status: 500, statusText: 'Server Error' });
@@ -154,7 +152,7 @@ describe('PostServiceHTTP', () => {
     });
 
     it('should throw error when DELETE fails using deletePost', () => {
-        jest.spyOn(console, 'error').mockImplementation(() => {});
+        jest.spyOn(console, 'error').mockImplementation();
         const userId = "d718b002-d127-47bf-bb46-58145062e6e9";
         service.deletePost(userId);
 
@@ -176,7 +174,7 @@ describe('PostServiceHTTP', () => {
     });
 
     it('should throw error when PATCH fails', () => {
-        jest.spyOn(console, 'error').mockImplementation(() => {});
+        jest.spyOn(console, 'error').mockImplementation();
         const userId = "d718b002-d127-47bf-bb46-58145062e6e9";
         const content = "CHANGE!";
         service.updatePost(userId, content);
@@ -189,157 +187,4 @@ describe('PostServiceHTTP', () => {
   function mockPostCreationDTO(): PostCreationDTO {
         return { userId: crypto.randomUUID(), content: "Test" } as PostCreationDTO;
     }
-
-  function mockPost(): PostModel {
-        return { post_id: crypto.randomUUID(), posted_by: crypto.randomUUID(), date: "", content: "", likedBy: [] } as PostModel;
-    }
-
-  function mockUserPost(postedById: string, content: string): PostModel {
-        return { post_id: crypto.randomUUID(), posted_by: postedById, date: "", content: "", likedBy: [] } as PostModel;
-    }
-
-  function mockUser(): UserModel {
-        return { id: crypto.randomUUID(), name: "", avatar: "" } as UserModel;
-    }
 });
-
-// describe('PostService', () => {
-//   let service: PostService;
-//   const httpMock = {get: jest.fn(() => of(dataMock))}
-
-//   it('should be created', () => {
-//     TestBed.configureTestingModule({});
-//     service = TestBed.inject(PostService);
-//     expect(service).toBeTruthy();
-//   });
-
-//   it('should add a post object', () => {
-      
-//       const post = mockPost();
-      
-//       const mockHttpClient = jest.stub()
-//       mockHttpClient.get = jest.fn()
-//       const postService = new PostService(mockHttpClient)
-
-//       const x = postService.fetchPosts()
-
-
-
-
-//       const mockPostService = {
-//         fetchPosts: jest.fn().mockReturnValue([post]),
-//         addPost: jest.fn()
-//       };
-
-//       TestBed.configureTestingModule({
-//         providers: [
-//           { provide: PostService, useValue: mockPostService }
-//         ],
-//       });
-
-//       const postCreationDTO = mockPostCreationDTO();
-
-//       mockPostService.addPost(postCreationDTO);
-
-//       expect(mockPostService.fetchPosts()).toContain(post);
-//   });
-
-//   it('should delete a post object', () => {
-//       const post = mockPost();
-//       service.posts().push(post);
-
-//       service.deletePost(post.post_id);
-
-//       expect(service.posts().includes(post)).toBeFalsy();
-//   });
-
-//   it('should not delete any post objects if the post does not exist', () => {
-
-//     const data = service.posts();
-    
-//     expect(service.deletePost(crypto.randomUUID())).toBeFalsy();
-//     expect(service.posts()).toEqual(data);
-
-//   });
-
-//   it('should update a post objects content', () => {
-//       const post = mockPost();
-//       const content = "Testing!";
-//       service.posts().push(post);
-
-//       service.updatePost(post.post_id, content);
-
-//       expect(post.content).toEqual(content);
-//   });
-
-//     it('should not update a post objects content if the post does not exist', () => {
-
-//       const content = "Changed!";
-//       const data = service.posts();
-        
-//       expect(service.updatePost(crypto.randomUUID(), content)).toBeFalsy();
-//       expect(service.posts()).toEqual(data);
-
-//   });
-
-//   it('should return a single post object by id', () => {
-//       const post = mockPost();
-//       service.posts().push(post);
-
-//       expect(service.getPostById(post.post_id)).toEqual(post);
-//   });
-
-//   it('should return undefined if post is not found by id', () => {
-
-//       expect(service.getPostById(crypto.randomUUID())).toEqual(undefined);
-//   });
-
-//   it('should return multiple posts by author', () => {
-//       const user = mockUser();
-//       const postA = mockUserPost(user.id);
-//       const postB = mockUserPost(user.id);
-//       const postC = mockUserPost(crypto.randomUUID());
-
-//       service.posts().push(postA, postB, postC);
-
-//       const expectedPosts = [postA, postB];
-
-//       expect(service.getPostsByAuthor(user.id)).toEqual(expectedPosts);
-//   });
-
-//   it('should return all posts', () => {
-//       const postA = mockPost();
-//       const postB = mockPost();
-//       const postC = mockPost();
-
-//       const mockPostService = {
-//         fetchPosts: jest.fn().mockReturnValue([postA, postB, postC]),
-//       };
-
-//       TestBed.configureTestingModule({
-//         providers: [
-//           { provide: PostService, useValue: mockPostService }
-//         ],
-//       });
-            
-//       expect(mockPostService.fetchPosts()).toContain(postA);
-//       expect(mockPostService.fetchPosts()).toContain(postB);
-//       expect(mockPostService.fetchPosts()).toContain(postC);
-//   });
-
-//   function mockPostCreationDTO(): PostCreationDTO {
-//         return { userId: crypto.randomUUID(), content: "Test" } as PostCreationDTO;
-//     }
-
-//   function mockPost(): PostModel {
-//         return { post_id: crypto.randomUUID(), posted_by: crypto.randomUUID(), date: "", content: "", likedBy: [] } as PostModel;
-//     }
-
-//   function mockUserPost(postedById: string): PostModel {
-//         return { post_id: crypto.randomUUID(), posted_by: postedById, date: "", content: "", likedBy: [] } as PostModel;
-//     }
-
-//   function mockUser(): UserModel {
-//         return { id: crypto.randomUUID(), name: "", avatar: "" } as UserModel;
-//     }
-// });

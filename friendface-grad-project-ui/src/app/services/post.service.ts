@@ -1,4 +1,4 @@
-import { Injectable, signal } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { PostModel } from '../types/post-model';
 import { UUID } from './uuid.type';
 import { HttpClient } from '@angular/common/http';
@@ -13,8 +13,8 @@ export class PostService {
     private apiUrl = 'http://localhost:5058/Post';
     private readonly _posts = signal<PostModel[]>([]);
     readonly dataSignal = this._posts.asReadonly();
-  
-    constructor(private http: HttpClient) {}
+
+    private http = inject(HttpClient);
   
     fetchPosts(): void {
       this.http.get<PostModel[]>(this.apiUrl).pipe(

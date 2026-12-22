@@ -58,8 +58,8 @@ describe('AuthorProfile', () => {
     const mockPostService = {
       dataSignal: signal([
         {
-          post_id: post.post_id,
-          posted_by: user.id, // James
+          postId: post.postId,
+          postedBy: user.id, // James
           date: "07/12/2026 11:22",
           content: "Hello!",
           likedBy: []
@@ -85,7 +85,7 @@ describe('AuthorProfile', () => {
   });
 
   function mockPost(content: string): PostModel {
-    return { post_id: crypto.randomUUID(), posted_by: crypto.randomUUID(), date: "", content: content, likedBy: [] } as PostModel;
+    return { postId: crypto.randomUUID(), postedBy: crypto.randomUUID(), date: "", content: content, likedBy: [] } as PostModel;
   }
 
   function mockUser(name: string): UserModel {

@@ -16,6 +16,6 @@ export class Post {
   
 
   deletePost(): void {
-    this.postService.deletePost(this.post().post_id);
+    this.postService.deletePost(this.post().postId);
   }
 }

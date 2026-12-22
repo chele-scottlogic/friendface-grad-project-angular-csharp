@@ -60,7 +60,7 @@ export class PostService {
               console.error('Error deleting post:', error);
               return EMPTY;
           })
-      ).subscribe(() => this._posts.update(posts => posts.filter(post => post.post_id !== id)));
+      ).subscribe(() => this._posts.update(posts => posts.filter(post => post.postId !== id)));
     }
 
     updatePost(id: UUID, content: string): void {

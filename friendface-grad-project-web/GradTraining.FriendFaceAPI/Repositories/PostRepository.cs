@@ -13,7 +13,7 @@ public class PostRepository : IPostRepository
     }
 
     public IEnumerable<Post> GetPosts() => _context.Posts.ToList();
-    public IEnumerable<Post> GetPostsByUser(Guid userId) => _context.Posts.Where(post => post.posted_by == userId);
+    public IEnumerable<Post> GetPostsByUser(Guid userId) => _context.Posts.Where(post => post.PostedBy == userId);
     public Post? GetById(Guid postId) => _context.Posts.Find(postId);
 
     public void AddPost(Post post)

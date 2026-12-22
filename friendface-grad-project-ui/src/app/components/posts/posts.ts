@@ -1,7 +1,8 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, inject, input, OnInit, Signal } from '@angular/core';
 import { Post } from '../post/post';
 import { PostService } from '../../services/post.service';
 import { UUID } from '../../services/uuid.type';
+import { PostModel } from '../../types/post-model';
 
 @Component({
   imports: [Post],
@@ -9,14 +10,24 @@ import { UUID } from '../../services/uuid.type';
   styleUrl: './posts.css',
   templateUrl: './posts.html',
 })
-export class Posts {
+export class Posts implements OnInit {
 
   authorId = input<UUID>();
 
-  private postService = inject(PostService);
+  postService = inject(PostService);
 
-  readonly posts = computed(() => {
+  posts: Signal<PostModel[]>;
+  constructor() {
+    this.posts = this.postService.dataSignal;
+  }
+
+  ngOnInit(): void {
+    // Fetch posts on component initialization
     const authorId = this.authorId();
-    return authorId ? this.postService.getPostsByAuthor(authorId) : this.postService.getAllPosts();
-  });
+    if(authorId) {
+      this.postService.fetchPostsByUser(authorId) 
+     } else {
+      this.postService.fetchPosts();
+     }
+  }
 }

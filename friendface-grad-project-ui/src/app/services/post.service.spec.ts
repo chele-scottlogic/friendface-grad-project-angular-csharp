@@ -1,112 +1,168 @@
 import { TestBed } from '@angular/core/testing';
 import { PostService } from './post.service';
-import { PostModel } from '../types/post-model';
-import { UserModel } from '../types/user-model';
+import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { PostCreationDTO } from '../types/post-creation-dto';
+import mockPostData from './helpers/post.service.helper';
 
-describe('PostService', () => {
-  let service: PostService;
+describe('PostServiceHTTP', () => {
+    let service: PostService;
+    let httpMock: HttpTestingController;
+    const API_URL = 'http://localhost:5058/Post';
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(PostService);
-  });
+    beforeEach(() => {
+        TestBed.configureTestingModule({
+            providers: [
+                PostService,
+                provideHttpClient(),
+                provideHttpClientTesting()
+            ]
+        });
 
-  it('should be created', () => {
-    expect(service).toBeTruthy();
-  });
+        service = TestBed.inject(PostService);
+        httpMock = TestBed.inject(HttpTestingController);
+    });
 
-  it('should add a post object', () => {
-      const post = mockPost();
+    afterEach(() => {
+        // Ensures the requests made are handled, else fails.
+        httpMock.verify();
+    });
 
-      service.addPost(post);
+    it('should be created', () => {
+        expect(service).toBeTruthy();
+    });
 
-      expect(service.posts()).toContain(post);
-  });
+    it('should make GET request using fetchPosts and return data', () => {
+        service.fetchPosts();
 
-  it('should delete a post object', () => {
-      const post = mockPost();
-      service.posts().push(post);
+        const req = httpMock.expectOne(API_URL);
+        expect(req.request.method).toEqual('GET');
+        req.flush(mockPostData);
 
-      service.deletePost(post.id);
+        expect(service.dataSignal()).toEqual(mockPostData);
+    });
 
-      expect(service.posts().includes(post)).toBeFalsy();
-  });
 
-  it('should not delete any post objects if the post does not exist', () => {
+    it('should throw error when GET fails using fetchPosts', () => {
+        jest.spyOn(console, 'error').mockImplementation();
+        service.fetchPosts();
 
-    const data = service.posts();
-    
-    expect(service.deletePost(crypto.randomUUID())).toBeFalsy();
-    expect(service.posts()).toEqual(data);
+        httpMock.expectOne(API_URL).flush('Server error', { status: 500, statusText: 'Server Error' });
 
-  });
+        expect(console.error).toHaveBeenCalled();
+    });
 
-  it('should update a post objects content', () => {
-      const post = mockPost();
-      const content = "Testing!";
-      service.posts().push(post);
+    it('should make GET request using fetchPostsByUser', () => {
 
-      service.updatePost(post.id, content);
+        const userId = "d718b002-d127-47bf-bb46-58145062e6e9";
 
-      expect(post.content).toEqual(content);
-  });
+        service.fetchPostsByUser(userId);
 
-    it('should not update a post objects content if the post does not exist', () => {
+        const req = httpMock.expectOne(API_URL + "/user/" + userId);
+        expect(req.request.method).toEqual('GET');
+        req.flush(mockPostData);
+    });
 
-      const content = "Changed!";
-      const data = service.posts();
+
+    it('should throw error when GET fails using fetchPostsByUser', () => {
+        jest.spyOn(console, 'error').mockImplementation();
+        const userId = "d718b002-d127-47bf-bb46-58145062e6e9";
+
+        service.fetchPostsByUser(userId);
+
+        httpMock.expectOne(API_URL + "/user/" + userId).flush('Server error', { status: 500, statusText: 'Server Error' });
+
+        expect(console.error).toHaveBeenCalled();
+    });
+
+    it('should make GET request using fetchPostById', () => {
+
+        const postId = "29f48523-d43f-4618-91fe-d7f034ab3257";
+
+        service.fetchPostById(postId);
+
+        const req = httpMock.expectOne(API_URL + "/" + postId);
+        expect(req.request.method).toEqual('GET');
+        req.flush(mockPostData);
+    });
+
+
+    it('should throw error when GET fails using fetchPostById', () => {
+        jest.spyOn(console, 'error').mockImplementation();
+        const postId = "29f48523-d43f-4618-91fe-d7f034ab3257";
+
+        service.fetchPostById(postId);
+
+        httpMock.expectOne(API_URL + "/" + postId).flush('Server error', { status: 500, statusText: 'Server Error' });
+
+        expect(console.error).toHaveBeenCalled();
+    });
+
+    it('should make POST request using addPost', () => {
         
-      expect(service.updatePost(crypto.randomUUID(), content)).toBeFalsy();
-      expect(service.posts()).toEqual(data);
+        const postCreationDTO = mockPostCreationDTO();
+        service.addPost(postCreationDTO);
 
-  });
+        const req = httpMock.expectOne(API_URL);
+        expect(req.request.method).toEqual('POST');
+        expect(req.request.body).toEqual(postCreationDTO);
+        req.flush(mockPostData);
+    });
 
-  it('should return a single post object by id', () => {
-      const post = mockPost();
-      service.posts().push(post);
+    it('should throw error when POST fails using addPost', () => {
+        jest.spyOn(console, 'error').mockImplementation();
+        const postCreationDTO = mockPostCreationDTO();
+        service.addPost(postCreationDTO);
 
-      expect(service.getPostById(post.id)).toEqual(post);
-  });
+        httpMock.expectOne(API_URL).flush('Server error', { status: 500, statusText: 'Server Error' });
 
-  it('should return undefined if post is not found by id', () => {
+        expect(console.error).toHaveBeenCalled();
+    });
 
-      expect(service.getPostById(crypto.randomUUID())).toEqual(undefined);
-  });
+    it('should make DELETE request using deletePost', () => {
+        
+        const userId = "d718b002-d127-47bf-bb46-58145062e6e9";
+        service.deletePost(userId);
 
-  it('should return multiple posts by author', () => {
-      const user = mockUser();
-      const postA = mockUserPost(user.id);
-      const postB = mockUserPost(user.id);
-      const postC = mockUserPost(crypto.randomUUID());
+        const req = httpMock.expectOne(API_URL + "/" + userId);
+        expect(req.request.method).toEqual('DELETE');
+        req.flush(mockPostData);
+    });
 
-      service.posts().push(postA, postB, postC);
+    it('should throw error when DELETE fails using deletePost', () => {
+        jest.spyOn(console, 'error').mockImplementation();
+        const userId = "d718b002-d127-47bf-bb46-58145062e6e9";
+        service.deletePost(userId);
 
-      const expectedPosts = [postA, postB];
+        httpMock.expectOne(API_URL + "/" + userId).flush('Server error', { status: 500, statusText: 'Server Error' });
 
-      expect(service.getPostsByAuthor(user.id)).toEqual(expectedPosts);
-  });
+        expect(console.error).toHaveBeenCalled();
+    });
 
-  it('should return all posts', () => {
-      const postA = mockPost();
-      const postB = mockPost();
-      const postC = mockPost();
-      
-      service.posts().push(postA, postB, postC);
-      
-      expect(service.getAllPosts()).toContain(postA);
-      expect(service.getAllPosts()).toContain(postB);
-      expect(service.getAllPosts()).toContain(postC);
-  });
+    it('should make PATCH request', () => {
+        
+        const userId = "d718b002-d127-47bf-bb46-58145062e6e9";
+        const content = "CHANGE!";
+        service.updatePost(userId, content);
 
-  function mockPost(): PostModel {
-        return { id: crypto.randomUUID(), postedById: crypto.randomUUID(), date: "", content: "", likedBy: [] } as PostModel;
-    }
+        const req = httpMock.expectOne(API_URL + "/" + userId);
+        expect(req.request.method).toEqual('PATCH');
+        expect(req.request.body).toEqual(content);
+        req.flush(mockPostData);
+    });
 
-  function mockUserPost(postedById: string): PostModel {
-        return { id: crypto.randomUUID(), postedById: postedById, date: "", content: "", likedBy: [] } as PostModel;
-    }
+    it('should throw error when PATCH fails', () => {
+        jest.spyOn(console, 'error').mockImplementation();
+        const userId = "d718b002-d127-47bf-bb46-58145062e6e9";
+        const content = "CHANGE!";
+        service.updatePost(userId, content);
 
-  function mockUser(): UserModel {
-        return { id: crypto.randomUUID(), name: "", avatar: "" } as UserModel;
+        httpMock.expectOne(API_URL + "/" + userId).flush('Server error', { status: 500, statusText: 'Server Error' });
+
+        expect(console.error).toHaveBeenCalled();
+    });
+
+  function mockPostCreationDTO(): PostCreationDTO {
+        return { userId: crypto.randomUUID(), content: "Test" } as PostCreationDTO;
     }
 });

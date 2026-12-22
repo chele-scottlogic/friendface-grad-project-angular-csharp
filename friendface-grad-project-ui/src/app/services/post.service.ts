@@ -1,62 +1,78 @@
-import { Service, signal } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { PostModel } from '../types/post-model';
 import { UUID } from './uuid.type';
+import { HttpClient } from '@angular/common/http';
+import { catchError, EMPTY, of } from 'rxjs';
+import { PostCreationDTO } from '../types/post-creation-dto';
 
-@Service()
+@Injectable({
+  providedIn: 'root',
+})
 export class PostService {
-  private readonly _posts = signal<PostModel[]>([
-    {
-      id: '29f48523-d43f-4618-91fe-d7f034ab3257',
-      postedById: 'd718b002-d127-47bf-bb46-58145062e6e9', // Kevin
-      date: "07/12/2026 11:22",
-      content: "Bello!",
-      likedBy: []
-    },
-    {
-      id: 'e0ee996b-043b-4740-9327-eb51181b9467',
-      postedById: 'facb78cf-39b1-450e-98d9-348fc70e0365', // Bob
-      date: "07/12/2026 11:22",
-      content: "Minion.",
-      likedBy: []
-    },
-    {
-      id: '7e1370ef-7789-44d4-a628-018dc858eadf',
-      postedById: 'f7a7d43a-ff5a-43a7-b18f-1f648fc9aa09', // Stuart
-      date: "07/12/2026 11:22",
-      content: "Banana!",
-      likedBy: []
-    },
-  ])
 
-  readonly posts = this._posts.asReadonly();
+    private apiUrl = 'http://localhost:5058/Post';
+    private readonly _posts = signal<PostModel[]>([]);
+    readonly dataSignal = this._posts.asReadonly();
 
-  addPost(item: PostModel): void {
-    this._posts.update(posts => [...posts, item]);
-  }
+    private http = inject(HttpClient);
+  
+    fetchPosts(): void {
+      this.http.get<PostModel[]>(this.apiUrl).pipe(
+        catchError(error => {
+          console.error('Error fetching posts:', error);
+          return of([]);
+        })
+      ).subscribe(posts => this._posts.set(posts));
+    }
 
-  deletePost(id: UUID): boolean {
-    if (!this._posts().some(post => post.id === id)) return false;
-    this._posts.update(posts => posts.filter(post => post.id !== id));
-    return true;
-  }
+    fetchPostsByUser(userId: UUID): void {
+      this.http.get<PostModel[]>(this.apiUrl + "/user/" + userId).pipe(
+        catchError(error => {
+          console.error('Error fetching posts:', error);
+          return of([]);
+        })
+      ).subscribe(posts => this._posts.set(posts));
+    }
 
-  updatePost(id: UUID, content: string): boolean {
-    const post = this._posts().find(post => post.id === id);
-    if (post == null) return false;
-    post.content = content;
-    this._posts.update(posts => [...posts]);
-    return true;
-  }
+    fetchPostById(id: UUID): void {
+      this.http.get<PostModel>(this.apiUrl + "/" + id).pipe(
+        catchError(error => {
+          console.error('Error fetching post:', error);
+          return of([]);
+        })
+      ).subscribe(post => {
+        return post;
+      });
+    }
+  
+    addPost(postCreationDTO: PostCreationDTO): void {
+      this.http.post<PostModel>(this.apiUrl, postCreationDTO).pipe(
+          catchError(error => {
+              console.error('Error creating post:', error);
+              return EMPTY;
+          })
+      ).subscribe(post => this._posts.update(posts => [...posts, post]));
+    }
 
-  getPostById(id: UUID | null): PostModel | undefined {
-    return id != null ? this._posts().find(post => post.id === id) : undefined;
-  }
+    deletePost(id: UUID): void {
+      this.http.delete<PostModel>(this.apiUrl + "/" + id).pipe(
+          catchError(error => {
+              console.error('Error deleting post:', error);
+              return EMPTY;
+          })
+      ).subscribe(() => this._posts.update(posts => posts.filter(post => post.postId !== id)));
+    }
 
-  getPostsByAuthor(authorId: UUID): PostModel[] {
-    return this._posts().filter(post => post.postedById === authorId);
-  }
+    updatePost(id: UUID, content: string): void {
+      this.http.patch<PostModel>(this.apiUrl + "/" + id, content).pipe(
+        catchError(error => {
+          console.error('Error editing post:', error);
+          return EMPTY;
+        })
+      ).subscribe(post => {
+        post.content = content;
+        this._posts.update(posts => [...posts]);
+      })
+    }
 
-  getAllPosts(): PostModel[] {
-    return this._posts();
-  }
 }

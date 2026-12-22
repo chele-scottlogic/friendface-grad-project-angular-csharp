@@ -12,7 +12,7 @@ public class PostServiceTests
     public void GetPostById_existingId_returnsPost()
     {
         var id = Guid.NewGuid();
-        var expectedPost = new Post { post_id = id, content = "Test Test", posted_by = Guid.NewGuid() };
+        var expectedPost = new Post { PostId = id, content = "Test Test", PostedBy = Guid.NewGuid() };
 
         var postRepositoryMock = new Mock<IPostRepository>();
         var userRepositoryMock = new Mock<IUserRepository>();
@@ -31,8 +31,8 @@ public class PostServiceTests
         var userId = Guid.NewGuid();
         var user = new User { user_id = userId, name = "Bob", avatar = "#F5F5F5" };
 
-        var postA = new Post { post_id = Guid.NewGuid(), content = "Shalom", posted_by = userId };
-        var postB = new Post { post_id = Guid.NewGuid(), content = "Bish Bosh", posted_by = userId };
+        var postA = new Post { PostId = Guid.NewGuid(), content = "Shalom", PostedBy = userId };
+        var postB = new Post { PostId = Guid.NewGuid(), content = "Bish Bosh", PostedBy = userId };
 
         IEnumerable<Post> expectedList = new List<Post> {postA, postB};
 
@@ -51,8 +51,8 @@ public class PostServiceTests
     [Fact]
     public void GetAllPosts_validPostList_returnAllPosts()
     {
-        Post postA = new Post { content = "Test Test", posted_by = Guid.NewGuid() };
-        Post postB = new Post { content = "Bing Bong", posted_by = Guid.NewGuid() };
+        Post postA = new Post { content = "Test Test", PostedBy = Guid.NewGuid() };
+        Post postB = new Post { content = "Bing Bong", PostedBy = Guid.NewGuid() };
 
         IEnumerable<Post> expectedList = new List<Post> {postA, postB};
 

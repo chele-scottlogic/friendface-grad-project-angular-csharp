@@ -11,8 +11,8 @@ public class PostControllerTests
     [Fact]
     public void GetAllPosts_returnsPostList()
     {
-        Post postA = new Post { content = "Hello", posted_by = Guid.NewGuid() };
-        Post postB = new Post { content = "Hi!", posted_by = Guid.NewGuid() };
+        Post postA = new Post { content = "Hello", PostedBy = Guid.NewGuid() };
+        Post postB = new Post { content = "Hi!", PostedBy = Guid.NewGuid() };
 
         IEnumerable<Post> expectedList = new List<Post> {postA, postB};
 
@@ -33,7 +33,7 @@ public class PostControllerTests
     {
         var postId = Guid.NewGuid();
 
-        Post postA = new Post { post_id = postId, content = "Hello", posted_by = Guid.NewGuid() };
+        Post postA = new Post { PostId = postId, content = "Hello", PostedBy = Guid.NewGuid() };
 
         var postServiceMock = new Mock<IPostService>();
         postServiceMock.Setup(m => m.GetPostById(postId)).Returns(postA);
@@ -53,10 +53,10 @@ public class PostControllerTests
         var userId = Guid.NewGuid();
 
         var postIdA = Guid.NewGuid();
-        Post postA = new Post { post_id = postIdA, content = "Hello", posted_by = userId };
+        Post postA = new Post { PostId = postIdA, content = "Hello", PostedBy = userId };
 
         var postIdB = Guid.NewGuid();
-        Post postB = new Post { post_id = postIdB, content = "Hi!", posted_by = userId };
+        Post postB = new Post { PostId = postIdB, content = "Hi!", PostedBy = userId };
 
         IEnumerable<Post> expectedList = new List<Post> {postA, postB};
 

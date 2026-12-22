@@ -34,7 +34,7 @@ export class PostNew {
       const newUserId = crypto.randomUUID();
 
       this.authorService.addData({id: newUserId, name: authorValue, avatar: "#ffeb32"});
-      this.postService.addPost({id: crypto.randomUUID(), postedById: newUserId, date: new Date().toLocaleDateString(), content: contentValue, likedBy: []});
+      this.postService.addPost({userId: newUserId, content: contentValue});
 
       this.author.reset("");
       this.content.reset("");

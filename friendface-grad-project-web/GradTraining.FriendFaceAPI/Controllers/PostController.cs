@@ -56,7 +56,7 @@ public class PostController : Controller
     {
         if(!postCreationDTO.validate()) return BadRequest();
 
-        var post = new Post { content = postCreationDTO.Content, date = DateTime.Now.ToShortDateString(), posted_by = postCreationDTO.UserId };
+        var post = new Post { content = postCreationDTO.Content, date = DateTime.Now.ToShortDateString(), PostedBy = postCreationDTO.UserId };
 
         _postService.AddPost(post);
 

@@ -6,6 +6,7 @@ import { AuthorService } from '../../services/author.service';
 import { UserModel } from '../../types/user-model';
 import { PostModel } from '../../types/post-model';
 import { PostService } from '../../services/post.service';
+import { signal } from '@angular/core';
 
 describe('AuthorProfile', () => {
   let component: AuthorProfile;
@@ -26,7 +27,7 @@ describe('AuthorProfile', () => {
 
   it('should display user information from route parameters', async () => {
 
-    const user = mockUser("James"); 
+    const user = mockUser("James");
 
     const mockAuthorService = {
       getUserById: jest.fn().mockReturnValue(user),
@@ -34,11 +35,11 @@ describe('AuthorProfile', () => {
 
     TestBed.configureTestingModule({
       imports: [AuthorProfile],
-      providers: [provideRouter([{path: 'authors/:id', component: AuthorProfile}]),
-        { provide: AuthorService, useValue: mockAuthorService }
+      providers: [provideRouter([{ path: 'authors/:id', component: AuthorProfile }]),
+      { provide: AuthorService, useValue: mockAuthorService }
       ],
     });
-    
+
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/authors/' + user.id);
 
@@ -47,37 +48,47 @@ describe('AuthorProfile', () => {
   });
 
   it('should only display posts made by a specified author', async () => {
-      const user = mockUser("James");
-      const post = mockPost("Hello!");
-  
-      const mockAuthorService = {
-        getUserById: jest.fn().mockReturnValue(user),
-      };
-  
-      const mockPostService = {
-        getPostsByAuthor: jest.fn().mockReturnValue([post]),
-      };
-  
-      TestBed.configureTestingModule({
-        imports: [AuthorProfile],
-        providers: [provideRouter([{path: 'authors/:id', component: AuthorProfile}]),
-          { provide: AuthorService, useValue: mockAuthorService },
-          { provide: PostService, useValue: mockPostService }
-        ],
-      });
-      
-      const harness = await RouterTestingHarness.create();
-      await harness.navigateByUrl('/authors/' + user.id);
-  
-      expect(harness.routeNativeElement?.textContent).toContain('Hello!');
-      expect(mockPostService.getPostsByAuthor).toHaveBeenCalledWith(user.id);
+    const user = mockUser("James");
+    const post = mockPost("Hello!");
+
+    const mockAuthorService = {
+      getUserById: jest.fn().mockReturnValue(user),
+    };
+
+    const mockPostService = {
+      dataSignal: signal([
+        {
+          postId: post.postId,
+          postedBy: user.id, // James
+          date: "07/12/2026 11:22",
+          content: "Hello!",
+          likedBy: []
+        }
+      ]),
+      fetchPosts: jest.fn().mockReturnValue([]),
+      fetchPostsByUser: jest.fn().mockReturnValue(post)
+    };
+
+    TestBed.configureTestingModule({
+      imports: [AuthorProfile],
+      providers: [provideRouter([{ path: 'authors/:id', component: AuthorProfile }]),
+      { provide: AuthorService, useValue: mockAuthorService },
+      { provide: PostService, useValue: mockPostService }
+      ],
     });
 
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/authors/' + user.id);
+
+    expect(harness.routeNativeElement?.textContent).toContain('Hello!');
+    expect(mockPostService.fetchPostsByUser).toHaveBeenCalledWith(user.id);
+  });
+
   function mockPost(content: string): PostModel {
-      return { id: crypto.randomUUID(), postedById: crypto.randomUUID(), date: "", content: content, likedBy: [] } as PostModel;
+    return { postId: crypto.randomUUID(), postedBy: crypto.randomUUID(), date: "", content: content, likedBy: [] } as PostModel;
   }
 
   function mockUser(name: string): UserModel {
-        return { id: crypto.randomUUID(), name: name, avatar: "" } as UserModel;
-    }
+    return { id: crypto.randomUUID(), name: name, avatar: "" } as UserModel;
+  }
 });

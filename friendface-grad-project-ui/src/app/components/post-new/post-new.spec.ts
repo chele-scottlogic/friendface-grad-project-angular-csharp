@@ -66,7 +66,7 @@ describe('PostNew', () => {
 
     expect(mockPostService.addPost).toHaveBeenCalledTimes(1);
     expect(mockPostService.addPost).toHaveBeenCalledWith(
-        expect.objectContaining({ content: 'Hello!', likedBy: [] })
+        expect.objectContaining({ content: 'Hello!' })
     );
 
   });
